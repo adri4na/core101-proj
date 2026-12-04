@@ -1,0 +1,10 @@
+# Build tetris blocks either manually using expyriment or using images
+# start with building each shape
+# randomise: There were 84 trials total: 24 target trials, 24 potential trials
+(four repetitions of each potential image), 24 no potential trials
+(four repetitions of each no potential image), and 12 bottom only
+trials (two repetitions of each bottom only image)
+# implement timing: potential/no potential 600 ms. blank 1200 ms. bottom only 600 seconds
+# determine which images match/what is the correct answer
+# record the answers
+# save csv file/end screen

@@ -1,0 +1,13 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Fri Dec 04 2026 20:13:41
+#sha1: 05f779
+#modules: 
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+6812,stderr,received,'Traceback (most recent call last):'
+6813,stderr,received,'  File "/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/exp1.py", line 14, in <module>'
+6814,stderr,received,'    pic = xp.stimuli.Picture(os.path.join(stim_dir, f"bottom_{i}.png"))'
+6814,stderr,received,'  File "/Users/azhardaho/anaconda3/lib/python3.10/site-packages/expyriment/stimuli/_picture.py", line 41, in __init__'
+6814,stderr,received,'    raise OSError("The picture file \'{0}\' does not exist".format('
+6814,stderr,received,"OSError: The picture file 'stimuli/bottom_1.png' does not exist"

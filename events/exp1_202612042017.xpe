@@ -1,0 +1,23 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Fri Dec 04 2026 20:17:00
+#sha1: 336be5
+#modules: 
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+5692,Picture,loaded,Images/bottom_1.png
+5694,Picture,loaded,Images/bottom_1.png
+5697,Picture,loaded,Images/bottom_2.png
+5699,Picture,loaded,Images/bottom_2.png
+5701,Picture,loaded,Images/bottom_3.png
+5702,Picture,loaded,Images/bottom_3.png
+5704,Picture,loaded,Images/bottom_4.png
+5706,Picture,loaded,Images/bottom_4.png
+5707,Picture,loaded,Images/bottom_5.png
+5709,Picture,loaded,Images/bottom_5.png
+5710,Picture,loaded,Images/bottom_6.png
+5712,Picture,loaded,Images/bottom_6.png
+5713,stderr,received,'Traceback (most recent call last):'
+5713,stderr,received,'  File "/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/exp1.py", line 22, in <module>'
+5713,stderr,received,'    pic = xp.stimuli.Picture(os.path(stim_dir, f"match_{i}.png"))'
+5713,stderr,received,"TypeError: 'module' object is not callable"
