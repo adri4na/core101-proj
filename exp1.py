@@ -141,3 +141,6 @@ with open(csv_filename, mode="w", newline="") as csvfile:
         writer.writerow([exp.subject, trial_num, condition, stim_id, key, rt, correct])
 
 xp.control.end()
+
+
+
