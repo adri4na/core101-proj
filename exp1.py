@@ -44,23 +44,28 @@ def add_trials(stim_list, condition_name, reps, duration_ms):
             block.add_trial(trial)
 
 # 24 Target trials (square.png x 24)
-add_trials([square], "target", reps=24, duration_ms=600)
+add_trials([square], "target", reps=24, duration_ms=800)
 
 # 24 Potential trials (matches: 6 images x 4 reps)
-add_trials(matches, "potential", reps=4, duration_ms=600)
+add_trials(matches, "potential", reps=4, duration_ms=800)
 
 # 24 No-potential trials (mismatches: 6 images x 4 reps)
-add_trials(mismatches, "no_potential", reps=4, duration_ms=600)
+add_trials(mismatches, "no_potential", reps=4, duration_ms=800)
 
 # 12 Bottom-only trials (bottoms: 6 images x 2 reps)
-add_trials(bottoms, "bottom_only", reps=2, duration_ms=600)
+add_trials(bottoms, "bottom_only", reps=2, duration_ms=800)
 
 # Randomize all 84 trials
 block.shuffle_trials()
 exp.add_block(block)
 
 
+
+
 # welcome and instruction screen
+screen_w, screen_h = exp.screen.size
+box_size = (int(screen_w * 0.88), int(screen_h * 0.88))
+
 welcome_screen = xp.stimuli.TextScreen(
     heading="Welcome to Tetris challenge",
     text=(
@@ -68,8 +73,9 @@ welcome_screen = xp.stimuli.TextScreen(
         "You will determine which images present matching blocks.\n\n"
         "Press SPACEBAR to continue"
     ),
-    heading_size = 32,
-    text_size = 22
+    heading_size = 56,
+    text_size = 36,
+    size = box_size
 )
 rules_screen = xp.stimuli.TextScreen(
     heading="How to Play",
@@ -79,16 +85,15 @@ rules_screen = xp.stimuli.TextScreen(
         "• MISMATCH (the piece does NOT fit): Do NOTHING and wait for the next trial.\n\n"
         "When you are ready to begin, press SPACEBAR."
     ),
-    heading_size=32,
-    text_size=22
+    heading_size=56,
+    text_size=36,
+    size = box_size
 )
 
 welcome_screen.preload()
 rules_screen.preload()
 
 # Run Experiment
-exp.dara_variable_names = ["trial_num", "condition", "stim_id", "key", "rt"]
-
 xp.control.start(skip_ready_screen=True)
 
 welcome_screen.present()
@@ -97,23 +102,39 @@ exp.keyboard.wait(xp.misc.constants.K_SPACE)
 rules_screen.present()
 exp.keyboard.wait(xp.misc.constants.K_SPACE)
 
-for trial_num, trial in enumerate(block.trials, start=1):
-    duration = trial.get_factor("duration")
-    condition = trial.get_factor("condition")
-    stim_id = trial.get_factor("stim_id")
+base_dir = os.path.dirname(os.path.abspath(__file__))
+csv_filename = os.path.join(base_dir, f"subject_{exp.subject}_trials.csv")
 
-    # Present stimulus for 600 ms and listen for SPACEBAR
-    trial.stimuli[0].present()
-    key, rt = exp.keyboard.wait(
-        keys=[xp.misc.constants.K_SPACE],
-        duration=duration,
-        process_control_events=True
-    )
+with open(csv_filename, mode="w", newline="") as csvfile:
+    writer = csv.writer(csvfile)
+    writer.writerow(["subject_id", "trial_num", "condition", "stim_id", "key_pressed", "rt_ms", "correct"])
 
-    blank.present()
-    exp.clock.wait(1200)
+    for trial_num, trial in enumerate(block.trials, start=1):
+        duration = trial.get_factor("duration")
+        condition = trial.get_factor("condition")
+        stim_id = trial.get_factor("stim_id")
 
-    exp.data.add([trial_num, condition, stim_id, key, rt])
+        # Present stimulus for up to 800 ms; advances immediately on SPACEBAR
+        trial.stimuli[0].present()
+        key, rt = exp.keyboard.wait(
+            keys=[xp.misc.constants.K_SPACE],
+            duration=duration,
+            process_control_events=True
+        )
 
+        # Immediately show 1200 ms blank screen
+        blank.present()
+        exp.clock.wait(1200)
+
+        # Score response:
+        # True if spacebar clicked on matches ("potential") or "target",
+        # False if spacebar clicked on "no_potential" (mismatch) or "bottom_only"
+        did_press = key is not None
+        if condition in ["potential", "target"]:
+            correct = did_press
+        else:  # "no_potential" or "bottom_only"
+            correct = not did_press
+
+        writer.writerow([exp.subject, trial_num, condition, stim_id, key, rt, correct])
 
 xp.control.end()
