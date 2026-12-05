@@ -4,37 +4,7 @@ import os
 exp = xp.design.Experiment(name = "Tetris Visual Task")
 xp.control.initialize(exp)
 
-
-# stim_dir = "Images"
-
-# # tetris blocks
-# # category 1: Bottom grids (botom_1.png to bottom_6.ong)
-# bottoms = []
-# for i in range(1, 7):
-#     pic = xp.stimuli.Picture(os.path.join(stim_dir, f"bottom_{i}.png"))
-#     pic.preload()
-#     bottoms.append(pic)
-
-
-# # category 2: match grids (match_1.png to match_6.png)
-# matches = []
-# for i in range(1, 7):
-#     pic = xp.stimuli.Picture(os.path(stim_dir, f"match_{i}.png"))
-#     pic.preload()
-#     matches.append(pic)
-
-# # category 3: Mismatch grids (mismatch_1.png to mismatch_6.png)
-# mismatches = []
-# for i in range(1, 7):  
-#     pic = xp.stimuli.Picture((f"mismatch_{i}.png"))
-#     pic.preload()
-#     mismatches.append(pic)
-
-# # Category 4: Normal square
-# normal_square = xp.stimuli.Picture("square.png")
-# normal_square.preload()
-
-# helper function
+# helper function to load images
 stim_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Images")
 
 def load_category(prefix, count):
@@ -54,3 +24,39 @@ square = xp.stimuli.Picture(os.path.join(stim_dir, "square.png"))
 square.preload()
 
 
+# welcome and instruction screen
+welcome_screen = xp.stimuli.TextScreen(
+    heading="Welcome to Tetris challenge"
+    text=(
+        "You will see a series of images presenting tertris blocks, with bottom blocks only, bottom blocks with matching blocks or no match blocks.\n\n"
+        "You will determine which images present matching blocks.\n\n"
+        "Press SPACEBAR to continue"
+    ),
+    heading_size = 32,
+    text_size = 22
+)
+rules_screen = xp.stimuli.TextScreen(
+    heading="How to Play",
+    text=(
+        "The task is organized into several short blocks.\n\n"
+        "• MATCH (the piece fits cleanly into the gap): Press SPACEBAR as quickly as you can.\n"
+        "• MISMATCH (the piece does NOT fit): Do NOTHING and wait for the next trial.\n\n"
+        "When you are ready to begin, press SPACEBAR."
+    ),
+    heading_size=32,
+    text_size=22
+)
+
+welcome_screen.preload()
+rules_screen.preload()
+
+xp.control.start(skip_ready_signal=True)
+
+welcome_screen.present()
+exp.keyboard.wait(xp.misc.constants.K_SPACE)
+
+rules_screen.present()
+exp.keyboard.wait(xp.misc.constants.K_SPACE)
+
+
+xp.control.end()
