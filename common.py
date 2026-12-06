@@ -105,13 +105,30 @@ def merge_csvs(paths, out_path):
     return out_path
 
 
+# The dev window is 800x600, and the pictures are drawn for that size.
+# Fullscreen uses the same proportion, so shapes and text stay readable.
+_DEV_WINDOW_H = 600
+
+
+def display_scale(exp):
+    """1 in the dev window. Larger in fullscreen, by the screen height."""
+    if exp.screen.window_mode:
+        return 1.0
+    return exp.screen.size[1] / _DEV_WINDOW_H
+
+
+def spx(exp, n):
+    return int(round(n * display_scale(exp)))
+
+
 # ------------------------------------------------------------- basic screens
 def show_text(exp, text, key=K.K_SPACE, size=None, footer="Press SPACE to continue"):
     w, h = exp.screen.size
-    box = stimuli.TextBox(text, size=(min(w - 80, 1000), h - 160), position=(0, 10),
-                          text_size=size or C.TEXT_SIZE, text_colour=(230, 230, 230),
+    box = stimuli.TextBox(text, size=(min(w - spx(exp, 80), spx(exp, 1000)), h - spx(exp, 160)),
+                          position=(0, spx(exp, 10)),
+                          text_size=spx(exp, size or C.TEXT_SIZE), text_colour=(230, 230, 230),
                           text_justification=1)
-    foot = stimuli.TextLine(footer, position=(0, -(h // 2 - 30)), text_size=18,
+    foot = stimuli.TextLine(footer, position=(0, -(h // 2 - spx(exp, 30))), text_size=spx(exp, 18),
                             text_colour=(150, 150, 150))
     scr = stimuli.BlankScreen()
     box.plot(scr)
@@ -125,18 +142,18 @@ def show_image_page(exp, image_path, caption, caption_colour=(230, 230, 230)):
     w, h = exp.screen.size
     scr = stimuli.BlankScreen()
     stimuli.Picture(image_path, position=(0, 30)).plot(scr)
-    stimuli.TextLine(caption, position=(0, -(h // 2 - 70)), text_size=26,
+    stimuli.TextLine(caption, position=(0, -(h // 2 - spx(exp, 70))), text_size=spx(exp, 26),
                      text_colour=caption_colour).plot(scr)
-    stimuli.TextLine("Press SPACE to continue", position=(0, -(h // 2 - 30)), text_size=16,
-                     text_colour=(150, 150, 150)).plot(scr)
+    stimuli.TextLine("Press SPACE to continue", position=(0, -(h // 2 - spx(exp, 30))),
+                     text_size=spx(exp, 16), text_colour=(150, 150, 150)).plot(scr)
     scr.present()
     exp.keyboard.clear()
     exp.keyboard.wait(keys=[K.K_SPACE])
 
 
 def _ask(exp, message, default=""):
-    return io.TextInput(message, position=(0, 0), message_text_size=26,
-                        user_text_size=26).get(default).strip()
+    return io.TextInput(message, position=(0, 0), message_text_size=spx(exp, 26),
+                        user_text_size=spx(exp, 26)).get(default).strip()
 
 
 # --------------------------------------------------------------- end screen
@@ -168,24 +185,25 @@ def export_session(session, mode):
 def end_screen(exp, session):
     """Final screen with three clickable buttons (or keys 1 / 2 / 3)."""
     buttons = [
-        ("1  Save ONE file (all experiments)", "combined", (0, 60)),
-        ("2  Save one file PER experiment", "separate", (0, -20)),
-        ("3  Finish and quit", "quit", (0, -100)),
+        ("1  Save ONE file (all experiments)", "combined", (0, spx(exp, 60))),
+        ("2  Save one file PER experiment", "separate", (0, spx(exp, -20))),
+        ("3  Finish and quit", "quit", (0, spx(exp, -100))),
     ]
-    size = (520, 56)
+    size = (spx(exp, 520), spx(exp, 56))
     status = "Your data are already stored in the data/ folder."
 
     def draw():
         scr = stimuli.BlankScreen()
-        stimuli.TextLine(C.ENDSCREEN_TITLE, position=(0, 230), text_size=40,
+        stimuli.TextLine(C.ENDSCREEN_TITLE, position=(0, spx(exp, 230)), text_size=spx(exp, 40),
                          text_colour=(230, 230, 230)).plot(scr)
-        stimuli.TextLine("This is the end of the session.", position=(0, 170), text_size=22,
-                         text_colour=(190, 190, 190)).plot(scr)
+        stimuli.TextLine("This is the end of the session.", position=(0, spx(exp, 170)),
+                         text_size=spx(exp, 22), text_colour=(190, 190, 190)).plot(scr)
         for label, _, pos in buttons:
             stimuli.Rectangle(size, colour=(70, 90, 140), position=pos).plot(scr)
-            stimuli.TextLine(label, position=pos, text_size=22,
+            stimuli.TextLine(label, position=pos, text_size=spx(exp, 22),
                              text_colour=(255, 255, 255)).plot(scr)
-        stimuli.TextBox(status, size=(900, 120), position=(0, -230), text_size=16,
+        stimuli.TextBox(status, size=(spx(exp, 900), spx(exp, 120)), position=(0, spx(exp, -230)),
+                        text_size=spx(exp, 16),
                         text_colour=(160, 220, 160), text_justification=1).plot(scr)
         scr.present()
 
@@ -254,6 +272,7 @@ def launch(modules, args):
 
     session = Session(pid, dev=args.dev or args.fast or args.simulate,
                       simulate=args.simulate, fast=args.fast)
+    session.display_scale = display_scale(exp)
     session.target_arg = getattr(args, "target", "auto")
     if args.simulate:
         from gonogo import SimulatedResponder

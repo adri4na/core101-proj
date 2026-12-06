@@ -106,25 +106,28 @@ def _require_cached(lib, trials):
             "Run: python stimuli_factory.py")
 
 
-def _preload(lib, trials):
+def _preload(lib, trials, scale):
     cache = {}
     keys = {t["key"] for t in trials}
     keys.add(lib.blank())
     for key in keys:
         for variant in ("neutral", "hit", "fa"):
             picture = stimuli.Picture(lib.path(key, variant))
+            if scale > 1:
+                picture.scale(scale)
             picture.preload()
             cache[(key, variant)] = picture
     return cache
 
 
-def _progress(picture, trial_index, n_trials):
+def _progress(picture, trial_index, n_trials, scale):
     """Bar just above the image. Fills with the trial now on screen."""
-    bar_w, bar_h = 160, 12
-    bar_y = picture.surface_size[1] // 2 + 28
+    bar_w, bar_h = int(round(160 * scale)), max(12, int(round(12 * scale)))
+    bar_y = picture.surface_size[1] // 2 + int(round(28 * scale))
     fill_w = max(2, int(round(bar_w * trial_index / n_trials)))
     label = stimuli.TextLine(
-        "Progress", position=(0, bar_y + 20), text_size=16, text_colour=(210, 210, 210),
+        "Progress", position=(0, bar_y + int(round(20 * scale))),
+        text_size=max(16, int(round(16 * scale))), text_colour=(210, 210, 210),
     )
     track = stimuli.Rectangle((bar_w, bar_h), colour=(225, 225, 225), position=(0, bar_y))
     fill = stimuli.Rectangle(
@@ -149,7 +152,8 @@ def _run_colour(exp, session, logger, lib, trials):
     window_ms = int(C.RESPONSE_WINDOW_MS * scale)
     feedback_ms = max(20, int(C.FEEDBACK_MS * scale))
     sim_rt = SIM_RT_MS * scale
-    pics = _preload(lib, trials)
+    view = session.display_scale
+    pics = _preload(lib, trials, view)
     blank = lib.blank()
     keys = {K.K_b: "b", K.K_y: "y"}
     n_trials = len(trials)
@@ -161,7 +165,7 @@ def _run_colour(exp, session, logger, lib, trials):
         phase, variant, response, rt = "stim", "neutral", "", None
         feedback_until = None
         correct_key = "b" if trial["color"] == "blue" else "y"
-        progress = _progress(pics[(blank, "neutral")], i, n_trials)
+        progress = _progress(pics[(blank, "neutral")], i, n_trials, view)
 
         def show(key=trial["key"]):
             which = key if phase == "stim" else blank
