@@ -1,9 +1,9 @@
 """
 Experiment 6, phase A — colour judgement smoke test.
 
-One complete blue square, repeated a few times. Press B if it is blue and Y if
-it is yellow. This is not the 128-trial factorial yet: it checks that a tinted
-stimulus appears, B/Y are recorded, and one CSV row is written per trial.
+The task is still the phase A smoke test: one complete blue square, a few times.
+Starting it also writes the phase B cache (20 coloured images: blue and yellow
+wholes, plus the four matching square and circle piece-pairs).
 
     python exp6.py --dev --participant DEV
 """
@@ -14,7 +14,7 @@ from expyriment.misc import constants as K
 
 import common
 import config as C
-from stimuli_factory import StimulusLibrary
+from stimuli_factory import build_exp6_stimuli
 
 EXPERIMENT_ID = "exp6"
 TITLE = "Experiment 6 - colour (phase A)"
@@ -95,8 +95,8 @@ def _run_colour(exp, session, logger, lib, key):
 
 
 def run(exp, session):
-    lib = StimulusLibrary()
-    key = lib.square_target_colour(SHOWN_COLOUR)
+    lib, _ = build_exp6_stimuli()
+    key = f"sq_target_{SHOWN_COLOUR}"
     lib.blank()
     logger = session.logger(EXPERIMENT_ID, EXTRA_COLUMNS)
     try:
