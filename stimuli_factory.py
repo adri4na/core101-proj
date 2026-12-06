@@ -67,6 +67,15 @@ SQUARE_FAMILIES = list(SQUARE_PIECES)
 def _tri(t):
     return 2 * np.abs((t % 2) - 1) - 1
 
+def _tab(y):
+    """One complete tile sticks out on the middle row.
+
+    The plain cut is at a tile edge (x = 3), so neither half is sliced through
+    a tile. The middle row moves that edge left by one tile.
+    """
+    base = 0.5
+    return np.where((y >= 2) & (y < 3), base - 1.0, base)
+
 CIRCLE_CUTS = {
     "straight": lambda y: 0 * y,
     "zigzag":   lambda y: 0.7 * _tri(y / 1.25),
@@ -74,8 +83,10 @@ CIRCLE_CUTS = {
     "slant":    lambda y: 0.3 * (y - 2.5),
     "step":     lambda y: np.where(np.floor(y) % 2 == 0, 0.6, -0.6),
     "bump":     lambda y: 0.9 * np.sin(np.pi * y / G),
+    "tab":      _tab,
 }
-CIRCLE_FAMILIES = list(CIRCLE_CUTS)
+# Exp. 4 uses the first six. tab is the blocky one-tile notch from the original Exp. 6.
+CIRCLE_FAMILIES = ["straight", "zigzag", "wave", "slant", "step", "bump"]
 
 
 def partner(families, fam):
@@ -123,7 +134,7 @@ def _disc_halves(family, ss=4):
     down = lambda m: m.reshape(G * CELL, ss, G * CELL, ss).mean(axis=(1, 3))
     return down(left), down(right)
 
-_HALF_CACHE = {f: _disc_halves(f) for f in CIRCLE_FAMILIES}
+_HALF_CACHE = {f: _disc_halves(f) for f in CIRCLE_CUTS}
 
 
 # ------------------------------------------------------------------ drawing
@@ -131,12 +142,28 @@ def _new_canvas():
     return np.ones((H, W, 3)) * np.array(C.BG_COLOUR, dtype=float)
 
 
-def _paste(canvas, alpha, col_cells, row_cells):
+# Face colour of a tinted tile. Lighter and darker bevels keep the grey texture's shading.
+COLOUR_RGB = {"blue": (40, 160, 230), "yellow": (230, 190, 40)}
+
+
+_TINT_CACHE = {}
+
+
+def tinted_texture(colour):
+    """Same raised tiles as the grey stimuli, recoloured. Background is not tinted."""
+    if colour not in _TINT_CACHE:
+        lum = TEXTURE[:, :, :1] / float(C.TILE_GREY)
+        _TINT_CACHE[colour] = np.clip(lum * np.array(COLOUR_RGB[colour], dtype=float), 0, 255)
+    return _TINT_CACHE[colour]
+
+
+def _paste(canvas, alpha, col_cells, row_cells, texture=None):
     x0, y0 = int(round(col_cells * CELL)), int(round(row_cells * CELL))
     n = G * CELL
     assert 0 <= x0 and x0 + n <= W and 0 <= y0 and y0 + n <= H, "sprite outside canvas"
     region = canvas[y0:y0 + n, x0:x0 + n]
-    region[:] = region * (1 - alpha[:, :, None]) + TEXTURE * alpha[:, :, None]
+    tex = TEXTURE if texture is None else texture
+    region[:] = region * (1 - alpha[:, :, None]) + tex * alpha[:, :, None]
 
 
 def _piece_rows(fam):
@@ -153,34 +180,47 @@ def _with_frame(canvas, colour):
 
 
 # ---- square family ---------------------------------------------------------
-def draw_square(block_family=None, piece_family=None):
+def draw_square(block_family=None, piece_family=None, texture=None):
     """block_family: whose hole the block has (None = complete 5x5 block).
-    piece_family: which tetromino floats above (None = nothing floats)."""
+    piece_family: which tetromino floats above (None = nothing floats).
+    texture: tile image (default grey). Exp. 6 passes a blue or yellow tint."""
     c = _new_canvas()
     full = np.ones((G, G))
     if block_family is not None:
         for col, row in SQUARE_PIECES[block_family]:
             full[row, col] = 0
-    _paste(c, np.kron(full, np.ones((CELL, CELL))), BLOCK_COL0, BLOCK_ROW0)
+    _paste(c, np.kron(full, np.ones((CELL, CELL))), BLOCK_COL0, BLOCK_ROW0, texture)
     if piece_family is not None:
         top = BLOCK_ROW0 - GAP - _piece_rows(piece_family)
-        _paste(c, _cells_alpha(SQUARE_PIECES[piece_family]), BLOCK_COL0, top)
+        _paste(c, _cells_alpha(SQUARE_PIECES[piece_family]), BLOCK_COL0, top, texture)
     return c
 
 
 # ---- circle family ---------------------------------------------------------
-def draw_circle(left_family=None, right_family=None, whole=False):
+# tab and step reach into the normal 1-cell gap. Half a tile more air separates
+# them, and both halves shift so the pair stays centred on the canvas.
+WIDE_GAP_FAMILIES = {"tab", "step"}
+WIDE_GAP = GAP + 0.5
+
+
+def draw_circle(left_family=None, right_family=None, whole=False, texture=None):
     """Whole disc, or left half (cut profile `left_family`) and/or right half
-    (profile `right_family`, displaced to the right by GAP cells)."""
+    (profile `right_family`, displaced to the right).
+    texture: tile image (default grey). Exp. 6 passes a blue or yellow tint."""
     c = _new_canvas()
     if whole:
         left, right = _HALF_CACHE["straight"]
-        _paste(c, left + right, BLOCK_COL0, BLOCK_ROW0)
+        _paste(c, left + right, BLOCK_COL0, BLOCK_ROW0, texture)
         return c
+    wide = bool({left_family, right_family} & WIDE_GAP_FAMILIES)
+    gap = WIDE_GAP if wide else GAP
+    left_col = BLOCK_COL0
+    if wide and left_family is not None and right_family is not None:
+        left_col = (CANVAS_W_CELLS - G - gap) / 2
     if left_family is not None:
-        _paste(c, _HALF_CACHE[left_family][0], BLOCK_COL0, BLOCK_ROW0)
+        _paste(c, _HALF_CACHE[left_family][0], left_col, BLOCK_ROW0, texture)
     if right_family is not None:
-        _paste(c, _HALF_CACHE[right_family][1], BLOCK_COL0 + GAP, BLOCK_ROW0)
+        _paste(c, _HALF_CACHE[right_family][1], left_col + gap, BLOCK_ROW0, texture)
     return c
 
 
@@ -216,6 +256,29 @@ class StimulusLibrary:
     def square_target(self):
         return self.add("sq_target", draw_square())
 
+    def _colour_texture(self, colour):
+        assert colour in COLOUR_RGB
+        return tinted_texture(colour)
+
+    def square_target_colour(self, colour):
+        """Complete 5x5 square in blue or yellow (Exp. 6 colour task)."""
+        return self.add(f"sq_target_{colour}", draw_square(texture=self._colour_texture(colour)))
+
+    def square_potential_colour(self, fam, colour):
+        """Tetromino that can rebuild the square, in blue or yellow."""
+        return self.add(f"sq_pot_{fam}_{colour}",
+                        draw_square(fam, fam, texture=self._colour_texture(colour)))
+
+    def circle_target_colour(self, colour):
+        """Complete disc in blue or yellow."""
+        return self.add(f"ci_target_{colour}",
+                        draw_circle(whole=True, texture=self._colour_texture(colour)))
+
+    def circle_potential_colour(self, fam, colour):
+        """Two halves with the same cut, in blue or yellow, so a slide rebuilds the disc."""
+        return self.add(f"ci_pot_{fam}_{colour}",
+                        draw_circle(fam, fam, texture=self._colour_texture(colour)))
+
     def square_potential(self, fam):
         return self.add(f"sq_pot_{fam}", draw_square(fam, fam))
 
@@ -242,6 +305,35 @@ class StimulusLibrary:
         return self.add(f"ci_piece_{side}_{fam}", canvas)
 
 
+def _four_matches(names, allowed, label):
+    """The Exp. 6 script uses exactly four match ids. Names must be known and distinct."""
+    if len(names) != 4 or len(set(names)) != 4:
+        raise ValueError(f"{label} must be 4 different names, got {list(names)}")
+    unknown = [n for n in names if n not in allowed]
+    if unknown:
+        raise ValueError(f"Unknown {label}: {unknown}. Choose from {list(allowed)}")
+    return list(names)
+
+
+def build_exp6_stimuli(lib=None):
+    """Write the 20 Exp. 6 images: 2 colours x (2 wholes + 4 square primes + 4 circle primes).
+
+    Which four primes are used is EXP6_SQUARE_MATCHES and EXP6_CIRCLE_MATCHES in config.py.
+    """
+    squares = _four_matches(C.EXP6_SQUARE_MATCHES, SQUARE_PIECES, "EXP6_SQUARE_MATCHES")
+    circles = _four_matches(C.EXP6_CIRCLE_MATCHES, CIRCLE_CUTS, "EXP6_CIRCLE_MATCHES")
+    lib = lib or StimulusLibrary()
+    keys = []
+    for colour in COLOUR_RGB:
+        keys.append(lib.square_target_colour(colour))
+        keys.append(lib.circle_target_colour(colour))
+        for fam in squares:
+            keys.append(lib.square_potential_colour(fam, colour))
+        for fam in circles:
+            keys.append(lib.circle_potential_colour(fam, colour))
+    return lib, keys
+
+
 def build_contact_sheet(lib, keys, out_name="contact_sheet.png", ncols=6):
     """One PNG with every stimulus, for visual QA and for your report."""
     imgs = [Image.open(lib.path(k)) for k in keys]
@@ -264,3 +356,6 @@ if __name__ == "__main__":
         keys += [lib.circle_potential(f), lib.circle_nopotential(f, partner(CIRCLE_FAMILIES, f)),
                  lib.circle_piece("L", f), lib.circle_piece("R", f)]
     print("wrote", len(keys), "stimuli ->", build_contact_sheet(lib, keys))
+    _, exp6_keys = build_exp6_stimuli(lib)
+    print("wrote", len(exp6_keys), "exp6 stimuli ->",
+          build_contact_sheet(lib, exp6_keys, "exp6_contact_sheet.png", ncols=5))

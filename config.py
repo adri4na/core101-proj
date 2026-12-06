@@ -45,6 +45,15 @@ EXP5_REPS_NO_POTENTIAL = 6       # 4 images x 6 = 24 no-potential trials
 EXP5_REPS_BOTTOM_ONLY = 6        # 4 images x 6 = 24 filler trials (block with a hole)
 EXP5_REPS_PIECE = 3              # 8 half-circle images x 3 = 24 filler trials
 
+# --------------------------------------------------------------- experiment 6
+# Four prime shapes, chosen here. Change the lists and re-run stimuli_factory.py.
+# Squares: I_h  I_v  O  T  L  J
+# Circles: straight  zigzag  wave  slant  step  bump  tab
+#   tab = one complete tile sticks out on the middle row (original circle match 1 and 2)
+# Defaults follow the original Exp. 6 square pieces.
+EXP6_SQUARE_MATCHES = ["J", "O", "I_v", "T"]
+EXP6_CIRCLE_MATCHES = ["tab", "wave", "step", "straight"]
+
 # ------------------------------------------------------------------- texts
 TEXT_SIZE = 22
 ENDSCREEN_TITLE = "Thank you!"
