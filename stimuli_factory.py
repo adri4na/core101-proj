@@ -197,19 +197,25 @@ def draw_square(block_family=None, piece_family=None, texture=None):
 
 
 # ---- circle family ---------------------------------------------------------
+# tab and step reach into the normal 1-cell gap, so their halves need one more tile of air.
+WIDE_GAP_FAMILIES = {"tab", "step"}
+WIDE_GAP = GAP + 1
+
+
 def draw_circle(left_family=None, right_family=None, whole=False, texture=None):
     """Whole disc, or left half (cut profile `left_family`) and/or right half
-    (profile `right_family`, displaced to the right by GAP cells).
+    (profile `right_family`, displaced to the right).
     texture: tile image (default grey). Exp. 6 passes a blue or yellow tint."""
     c = _new_canvas()
     if whole:
         left, right = _HALF_CACHE["straight"]
         _paste(c, left + right, BLOCK_COL0, BLOCK_ROW0, texture)
         return c
+    gap = WIDE_GAP if {left_family, right_family} & WIDE_GAP_FAMILIES else GAP
     if left_family is not None:
         _paste(c, _HALF_CACHE[left_family][0], BLOCK_COL0, BLOCK_ROW0, texture)
     if right_family is not None:
-        _paste(c, _HALF_CACHE[right_family][1], BLOCK_COL0 + GAP, BLOCK_ROW0, texture)
+        _paste(c, _HALF_CACHE[right_family][1], BLOCK_COL0 + gap, BLOCK_ROW0, texture)
     return c
 
 
