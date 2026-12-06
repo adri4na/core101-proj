@@ -197,9 +197,10 @@ def draw_square(block_family=None, piece_family=None, texture=None):
 
 
 # ---- circle family ---------------------------------------------------------
-# tab and step reach into the normal 1-cell gap, so their halves need one more tile of air.
+# tab and step reach into the normal 1-cell gap. Half a tile more air separates
+# them, and both halves shift so the pair stays centred on the canvas.
 WIDE_GAP_FAMILIES = {"tab", "step"}
-WIDE_GAP = GAP + 1
+WIDE_GAP = GAP + 0.5
 
 
 def draw_circle(left_family=None, right_family=None, whole=False, texture=None):
@@ -211,11 +212,15 @@ def draw_circle(left_family=None, right_family=None, whole=False, texture=None):
         left, right = _HALF_CACHE["straight"]
         _paste(c, left + right, BLOCK_COL0, BLOCK_ROW0, texture)
         return c
-    gap = WIDE_GAP if {left_family, right_family} & WIDE_GAP_FAMILIES else GAP
+    wide = bool({left_family, right_family} & WIDE_GAP_FAMILIES)
+    gap = WIDE_GAP if wide else GAP
+    left_col = BLOCK_COL0
+    if wide and left_family is not None and right_family is not None:
+        left_col = (CANVAS_W_CELLS - G - gap) / 2
     if left_family is not None:
-        _paste(c, _HALF_CACHE[left_family][0], BLOCK_COL0, BLOCK_ROW0, texture)
+        _paste(c, _HALF_CACHE[left_family][0], left_col, BLOCK_ROW0, texture)
     if right_family is not None:
-        _paste(c, _HALF_CACHE[right_family][1], BLOCK_COL0 + gap, BLOCK_ROW0, texture)
+        _paste(c, _HALF_CACHE[right_family][1], left_col + gap, BLOCK_ROW0, texture)
     return c
 
 

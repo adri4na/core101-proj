@@ -118,6 +118,30 @@ def _preload(lib, trials):
     return cache
 
 
+def _progress(picture, trial_index, n_trials):
+    """Bar just above the image. Fills with the trial now on screen."""
+    bar_w, bar_h = 160, 12
+    bar_y = picture.surface_size[1] // 2 + 28
+    fill_w = max(2, int(round(bar_w * trial_index / n_trials)))
+    label = stimuli.TextLine(
+        "Progress", position=(0, bar_y + 20), text_size=16, text_colour=(210, 210, 210),
+    )
+    track = stimuli.Rectangle((bar_w, bar_h), colour=(225, 225, 225), position=(0, bar_y))
+    fill = stimuli.Rectangle(
+        (fill_w, bar_h), colour=(120, 120, 120),
+        position=(int(round(-bar_w / 2 + fill_w / 2)), bar_y),
+    )
+    return label, track, fill
+
+
+def _present(picture, progress):
+    screen = stimuli.BlankScreen()
+    picture.plot(screen)
+    for item in progress:
+        item.plot(screen)
+    screen.present()
+
+
 def _run_colour(exp, session, logger, lib, trials):
     """600 ms image, 1200 ms blank. B or Y accepted for the whole 1800 ms."""
     scale = session.timing_scale
@@ -128,6 +152,7 @@ def _run_colour(exp, session, logger, lib, trials):
     pics = _preload(lib, trials)
     blank = lib.blank()
     keys = {K.K_b: "b", K.K_y: "y"}
+    n_trials = len(trials)
 
     exp.screen.clear()
     keyboard = exp.keyboard
@@ -136,10 +161,11 @@ def _run_colour(exp, session, logger, lib, trials):
         phase, variant, response, rt = "stim", "neutral", "", None
         feedback_until = None
         correct_key = "b" if trial["color"] == "blue" else "y"
+        progress = _progress(pics[(blank, "neutral")], i, n_trials)
 
         def show(key=trial["key"]):
             which = key if phase == "stim" else blank
-            pics[(which, variant)].present()
+            _present(pics[(which, variant)], progress)
 
         show()
         t0 = exp.clock.time
