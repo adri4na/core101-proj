@@ -131,12 +131,23 @@ def _new_canvas():
     return np.ones((H, W, 3)) * np.array(C.BG_COLOUR, dtype=float)
 
 
-def _paste(canvas, alpha, col_cells, row_cells):
+# Face colour of a tinted tile. Lighter and darker bevels keep the grey texture's shading.
+COLOUR_RGB = {"blue": (40, 160, 230), "yellow": (230, 190, 40)}
+
+
+def tinted_texture(colour):
+    """Same raised tiles as the grey stimuli, recoloured. Background is not tinted."""
+    lum = TEXTURE[:, :, :1] / float(C.TILE_GREY)
+    return np.clip(lum * np.array(COLOUR_RGB[colour], dtype=float), 0, 255)
+
+
+def _paste(canvas, alpha, col_cells, row_cells, texture=None):
     x0, y0 = int(round(col_cells * CELL)), int(round(row_cells * CELL))
     n = G * CELL
     assert 0 <= x0 and x0 + n <= W and 0 <= y0 and y0 + n <= H, "sprite outside canvas"
     region = canvas[y0:y0 + n, x0:x0 + n]
-    region[:] = region * (1 - alpha[:, :, None]) + TEXTURE * alpha[:, :, None]
+    tex = TEXTURE if texture is None else texture
+    region[:] = region * (1 - alpha[:, :, None]) + tex * alpha[:, :, None]
 
 
 def _piece_rows(fam):
@@ -153,18 +164,19 @@ def _with_frame(canvas, colour):
 
 
 # ---- square family ---------------------------------------------------------
-def draw_square(block_family=None, piece_family=None):
+def draw_square(block_family=None, piece_family=None, texture=None):
     """block_family: whose hole the block has (None = complete 5x5 block).
-    piece_family: which tetromino floats above (None = nothing floats)."""
+    piece_family: which tetromino floats above (None = nothing floats).
+    texture: tile image (default grey). Exp. 6 passes a blue or yellow tint."""
     c = _new_canvas()
     full = np.ones((G, G))
     if block_family is not None:
         for col, row in SQUARE_PIECES[block_family]:
             full[row, col] = 0
-    _paste(c, np.kron(full, np.ones((CELL, CELL))), BLOCK_COL0, BLOCK_ROW0)
+    _paste(c, np.kron(full, np.ones((CELL, CELL))), BLOCK_COL0, BLOCK_ROW0, texture)
     if piece_family is not None:
         top = BLOCK_ROW0 - GAP - _piece_rows(piece_family)
-        _paste(c, _cells_alpha(SQUARE_PIECES[piece_family]), BLOCK_COL0, top)
+        _paste(c, _cells_alpha(SQUARE_PIECES[piece_family]), BLOCK_COL0, top, texture)
     return c
 
 
@@ -215,6 +227,11 @@ class StimulusLibrary:
 
     def square_target(self):
         return self.add("sq_target", draw_square())
+
+    def square_target_colour(self, colour):
+        """Complete 5x5 square in blue or yellow (Exp. 6 colour task)."""
+        assert colour in COLOUR_RGB
+        return self.add(f"sq_target_{colour}", draw_square(texture=tinted_texture(colour)))
 
     def square_potential(self, fam):
         return self.add(f"sq_pot_{fam}", draw_square(fam, fam))
