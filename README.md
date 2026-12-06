@@ -40,13 +40,3 @@ so files can be stacked: `experiment` (exp4/exp5/...), `participant_id`, `sessio
 For analysis: run `python combine_data.py`, then filter `all_trials.csv` on `experiment`.
 Main effect = false-alarm rate `potential` vs `no_potential` (`participant_summary.csv`).
 Test runs (`--dev/--fast/--simulate`) are excluded unless you pass `--include-test`.
-
-## Choices not specified in the paper (check/adjust)
-* The original images are not available: tetromino positions and the six circle **cut profiles** are our
-  reconstruction (`python stimuli_factory.py` writes all images + `stimuli_cache/contact_sheet.png`).
-* Floating piece / right half is displaced by exactly 1 cell. No-potential = cyclic shuffle of pieces between families.
-* Exp. 4: 6 pairs x 4 reps, 12 half-circles x 2 reps. Exp. 5: 4+4 families; 24 bottom-only + 24 piece fillers (config.py).
-* Exp. 5 assignment is balanced by participant number instead of fully random.
-* Same constraint as Exp. 1: half of the targets directly follow a potential trial, half a no-potential trial.
-* RTs are polled at ~1 ms from stimulus onset (fine for this study, not a hardware-timing tool). The paper's
-  exclusion rule is implemented as `exclude_acc_le_75` (flag only, nothing is deleted).
