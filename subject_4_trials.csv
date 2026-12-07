@@ -1,0 +1,7 @@
+subject_id,trial_num,condition,stim_id,key_pressed,rt_ms,correct
+4,1,bottom_only,bottom_only_3,,,True
+4,2,bottom_only,bottom_only_1,,,True
+4,3,target,target_1,,,False
+4,4,potential,potential_1,,,False
+4,5,bottom_only,bottom_only_2,,,True
+4,6,no_potential,no_potential_3,,,True

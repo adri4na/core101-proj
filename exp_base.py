@@ -6,6 +6,8 @@ import expyriment as xp
 # Shared parameters
 STIM_DURATION_MS = 800
 BLANK_DURATION_MS = 1200
+FEEDBACK_DURATION_MS = 500
+BORDER_THICKNESS_PX = 20
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STIM_DIR = os.path.join(BASE_DIR, "Images")
@@ -40,6 +42,25 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     blank = xp.stimuli.BlankScreen()
     blank.preload()
 
+    # Create and preload hollow feedback borders after screen initialization
+    screen_w, screen_h = exp.screen.size
+    border_size = (screen_w - BORDER_THICKNESS_PX, screen_h - BORDER_THICKNESS_PX)
+
+    green_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_GREEN,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    red_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_RED,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    green_border.preload()
+    red_border.preload()
+
     # Randomise the 84 trials
     block = xp.design.Block(name="Main Block")
 
@@ -69,8 +90,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     block.shuffle_trials()
     exp.add_block(block)
 
-    # Welcome and instruction screen (using your exact text)
-    screen_w, screen_h = exp.screen.size
+    # Welcome and instruction screen
     box_size = (int(screen_w * 0.88), int(screen_h * 0.88))
 
     welcome_screen = xp.stimuli.TextScreen(
@@ -124,7 +144,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
             condition = trial.get_factor("condition")
             stim_id = trial.get_factor("stim_id")
 
-            # Present stimulus for up to 800 ms; advances immediately on SPACEBAR
+            # Present stimulus for up to duration; advances immediately on SPACEBAR
             trial.stimuli[0].present()
             key, rt = exp.keyboard.wait(
                 keys=[xp.misc.constants.K_SPACE],
@@ -132,16 +152,21 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
                 process_control_events=True,
             )
 
-            # Immediately show 1200 ms blank screen
-            blank.present()
-            exp.clock.wait(BLANK_DURATION_MS)
-
-            # Score response
+            # Score response immediately on key press or timeout
             did_press = key is not None
             if condition in ["potential", "target"]:
                 correct = did_press
             else:  # "no_potential" or "bottom_only"
                 correct = not did_press
+
+            # Immediately display green (correct) or red (incorrect) border
+            feedback_border = green_border if correct else red_border
+            feedback_border.present()
+            exp.clock.wait(FEEDBACK_DURATION_MS)
+
+            # Then show blank screen before logging and advancing
+            blank.present()
+            exp.clock.wait(BLANK_DURATION_MS)
 
             writer.writerow([
                 exp.subject, rotation, trial_num,

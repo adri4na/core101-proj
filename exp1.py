@@ -1,4 +1,5 @@
 import expyriment as xp
+from expyriment import stimuli, misc
 import os
 import csv
 
@@ -108,6 +109,29 @@ exp.keyboard.wait(xp.misc.constants.K_SPACE)
 base_dir = os.path.dirname(os.path.abspath(__file__))
 csv_filename = os.path.join(base_dir, f"subject_{exp.subject}_trials.csv")
 
+# adding border for correct/incorrect answers
+border_thickness = 20  # pixels
+margin = border_thickness // 2  # keep stroke centered inside screen bounds
+screen_w, screen_h = exp.screen.size
+
+border_size = (screen_w - border_thickness, screen_h - border_thickness)
+
+green_border = stimuli.Rectangle(
+    size=border_size,
+    colour=misc.constants.C_GREEN,
+    line_width=border_thickness,
+    position=(0, 0),
+)
+red_border = stimuli.Rectangle(
+    size=border_size,
+    colour=misc.constants.C_RED,
+    line_width=border_thickness,
+    position=(0, 0),
+)
+
+green_border.preload()
+red_border.preload()
+
 with open(csv_filename, mode="w", newline="") as csvfile:
     writer = csv.writer(csvfile)
     writer.writerow(["subject_id", "trial_num", "condition", "stim_id", "key_pressed", "rt_ms", "correct"])
@@ -139,6 +163,11 @@ with open(csv_filename, mode="w", newline="") as csvfile:
             correct = not did_press
 
         writer.writerow([exp.subject, trial_num, condition, stim_id, key, rt, correct])
+
+        feedback_border = green_border if correct else red_border
+        feedback_border.present()
+        
+        exp.clock.wait(500)
 
 xp.control.end()
 
