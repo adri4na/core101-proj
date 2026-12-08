@@ -4,7 +4,7 @@ import csv
 import expyriment as xp
 
 # Shared parameters
-STIM_DURATION_MS = 800
+STIM_DURATION_MS = 600
 BLANK_DURATION_MS = 1200
 FEEDBACK_DURATION_MS = 500
 BORDER_THICKNESS_PX = 20

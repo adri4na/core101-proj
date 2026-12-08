@@ -46,7 +46,7 @@ def add_trials(stim_list, condition_name, reps, duration_ms):
 
 # 24 Target trials (square.png x 24)
 reps = 24
-duration_ms=800
+duration_ms=600
 
 add_trials([square], "target", reps=reps, duration_ms=duration_ms)
 
