@@ -1,0 +1,4 @@
+expyriment>=1.0
+pillow
+numpy
+pandas   # only for combine_data.py
