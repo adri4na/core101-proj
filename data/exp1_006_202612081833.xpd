@@ -1,0 +1,18 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpd-file, coding: UTF-8
+#date: Tue Dec 08 2026 18:33:32
+#--EXPERIMENT INFO
+#e mainfile: exp1.py
+#e sha1: 495196
+#e modules: 
+#e Experiment: Tetris Visual Task
+#e no between subject factors
+#e Block 0: Main Block
+#e     block factors: 
+#e     n trials: 456
+#e     trial factors: condition = [bottom_only, no_potential, potential, target]
+#e                    stim_id = [bottom_only_1, bottom_only_2, bottom_only_3, bottom_only_4, bottom_only_5, bottom_only_6, no_potential_1, no_potential_2, no_potential_3, no_potential_4, no_potential_5, no_potential_6, potential_1, potential_2, potential_3, potential_4, potential_5, potential_6, target_1]
+#e                    duration = [600]
+#e                    
+#--SUBJECT INFO
+#s id: 6
+subject_id,

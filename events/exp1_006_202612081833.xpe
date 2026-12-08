@@ -1,0 +1,1472 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Tue Dec 08 2026 18:33:32
+#sha1: 495196
+#modules: 
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+5097,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_1.png
+5099,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_1.png
+5102,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_2.png
+5104,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_2.png
+5107,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_3.png
+5108,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_3.png
+5110,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_4.png
+5112,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_4.png
+5113,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_5.png
+5115,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_5.png
+5116,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_6.png
+5117,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_6.png
+5121,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_1.png
+5122,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_1.png
+5124,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_2.png
+5126,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_2.png
+5128,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_3.png
+5130,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_3.png
+5132,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_4.png
+5133,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_4.png
+5136,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_5.png
+5137,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_5.png
+5139,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_6.png
+5140,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_6.png
+5143,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_1.png
+5144,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_1.png
+5145,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_2.png
+5146,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_2.png
+5148,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_3.png
+5149,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_3.png
+5151,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_4.png
+5152,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_4.png
+5154,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_5.png
+5155,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_5.png
+5157,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_6.png
+5158,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_6.png
+5159,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/square.png
+5160,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/square.png
+10878,design,log,
+#design: #exp: Tetris Visual Task
+#design: block_cnt,block_id,trial_cnt,trial_id,condition,duration,stim_id
+#design: 0,0,0,241,no_potential,600,no_potential_4
+#design: 0,0,1,307,no_potential,600,no_potential_6
+#design: 0,0,2,295,no_potential,600,no_potential_6
+#design: 0,0,3,337,bottom_only,600,bottom_only_2
+#design: 0,0,4,13,target,600,target_1
+#design: 0,0,5,313,bottom_only,600,bottom_only_1
+#design: 0,0,6,48,potential,600,potential_2
+#design: 0,0,7,67,potential,600,potential_2
+#design: 0,0,8,168,no_potential,600,no_potential_1
+#design: 0,0,9,252,no_potential,600,no_potential_4
+#design: 0,0,10,262,no_potential,600,no_potential_4
+#design: 0,0,11,309,no_potential,600,no_potential_6
+#design: 0,0,12,364,bottom_only,600,bottom_only_3
+#design: 0,0,13,245,no_potential,600,no_potential_4
+#design: 0,0,14,406,bottom_only,600,bottom_only_4
+#design: 0,0,15,427,bottom_only,600,bottom_only_5
+#design: 0,0,16,57,potential,600,potential_2
+#design: 0,0,17,382,bottom_only,600,bottom_only_3
+#design: 0,0,18,379,bottom_only,600,bottom_only_3
+#design: 0,0,19,204,no_potential,600,no_potential_2
+#design: 0,0,20,338,bottom_only,600,bottom_only_2
+#design: 0,0,21,201,no_potential,600,no_potential_2
+#design: 0,0,22,273,no_potential,600,no_potential_5
+#design: 0,0,23,72,potential,600,potential_3
+#design: 0,0,24,288,no_potential,600,no_potential_6
+#design: 0,0,25,165,potential,600,potential_6
+#design: 0,0,26,27,potential,600,potential_1
+#design: 0,0,27,160,potential,600,potential_6
+#design: 0,0,28,310,no_potential,600,no_potential_6
+#design: 0,0,29,59,potential,600,potential_2
+#design: 0,0,30,335,bottom_only,600,bottom_only_1
+#design: 0,0,31,195,no_potential,600,no_potential_2
+#design: 0,0,32,31,potential,600,potential_1
+#design: 0,0,33,213,no_potential,600,no_potential_2
+#design: 0,0,34,191,no_potential,600,no_potential_1
+#design: 0,0,35,372,bottom_only,600,bottom_only_3
+#design: 0,0,36,225,no_potential,600,no_potential_3
+#design: 0,0,37,325,bottom_only,600,bottom_only_1
+#design: 0,0,38,24,potential,600,potential_1
+#design: 0,0,39,176,no_potential,600,no_potential_1
+#design: 0,0,40,150,potential,600,potential_6
+#design: 0,0,41,44,potential,600,potential_1
+#design: 0,0,42,438,bottom_only,600,bottom_only_6
+#design: 0,0,43,193,no_potential,600,no_potential_2
+#design: 0,0,44,278,no_potential,600,no_potential_5
+#design: 0,0,45,348,bottom_only,600,bottom_only_2
+#design: 0,0,46,365,bottom_only,600,bottom_only_3
+#design: 0,0,47,91,potential,600,potential_3
+#design: 0,0,48,86,potential,600,potential_3
+#design: 0,0,49,1,target,600,target_1
+#design: 0,0,50,311,no_potential,600,no_potential_6
+#design: 0,0,51,439,bottom_only,600,bottom_only_6
+#design: 0,0,52,82,potential,600,potential_3
+#design: 0,0,53,452,bottom_only,600,bottom_only_6
+#design: 0,0,54,319,bottom_only,600,bottom_only_1
+#design: 0,0,55,298,no_potential,600,no_potential_6
+#design: 0,0,56,192,no_potential,600,no_potential_2
+#design: 0,0,57,144,potential,600,potential_6
+#design: 0,0,58,203,no_potential,600,no_potential_2
+#design: 0,0,59,443,bottom_only,600,bottom_only_6
+#design: 0,0,60,16,target,600,target_1
+#design: 0,0,61,304,no_potential,600,no_potential_6
+#design: 0,0,62,329,bottom_only,600,bottom_only_1
+#design: 0,0,63,36,potential,600,potential_1
+#design: 0,0,64,367,bottom_only,600,bottom_only_3
+#design: 0,0,65,129,potential,600,potential_5
+#design: 0,0,66,395,bottom_only,600,bottom_only_4
+#design: 0,0,67,393,bottom_only,600,bottom_only_4
+#design: 0,0,68,293,no_potential,600,no_potential_6
+#design: 0,0,69,223,no_potential,600,no_potential_3
+#design: 0,0,70,63,potential,600,potential_2
+#design: 0,0,71,54,potential,600,potential_2
+#design: 0,0,72,114,potential,600,potential_4
+#design: 0,0,73,217,no_potential,600,no_potential_3
+#design: 0,0,74,187,no_potential,600,no_potential_1
+#design: 0,0,75,167,potential,600,potential_6
+#design: 0,0,76,361,bottom_only,600,bottom_only_3
+#design: 0,0,77,170,no_potential,600,no_potential_1
+#design: 0,0,78,62,potential,600,potential_2
+#design: 0,0,79,206,no_potential,600,no_potential_2
+#design: 0,0,80,247,no_potential,600,no_potential_4
+#design: 0,0,81,186,no_potential,600,no_potential_1
+#design: 0,0,82,68,potential,600,potential_2
+#design: 0,0,83,434,bottom_only,600,bottom_only_6
+#design: 0,0,84,363,bottom_only,600,bottom_only_3
+#design: 0,0,85,242,no_potential,600,no_potential_4
+#design: 0,0,86,214,no_potential,600,no_potential_2
+#design: 0,0,87,178,no_potential,600,no_potential_1
+#design: 0,0,88,71,potential,600,potential_2
+#design: 0,0,89,451,bottom_only,600,bottom_only_6
+#design: 0,0,90,265,no_potential,600,no_potential_5
+#design: 0,0,91,11,target,600,target_1
+#design: 0,0,92,162,potential,600,potential_6
+#design: 0,0,93,65,potential,600,potential_2
+#design: 0,0,94,224,no_potential,600,no_potential_3
+#design: 0,0,95,297,no_potential,600,no_potential_6
+#design: 0,0,96,23,target,600,target_1
+#design: 0,0,97,147,potential,600,potential_6
+#design: 0,0,98,355,bottom_only,600,bottom_only_2
+#design: 0,0,99,177,no_potential,600,no_potential_1
+#design: 0,0,100,351,bottom_only,600,bottom_only_2
+#design: 0,0,101,389,bottom_only,600,bottom_only_4
+#design: 0,0,102,291,no_potential,600,no_potential_6
+#design: 0,0,103,179,no_potential,600,no_potential_1
+#design: 0,0,104,421,bottom_only,600,bottom_only_5
+#design: 0,0,105,132,potential,600,potential_5
+#design: 0,0,106,316,bottom_only,600,bottom_only_1
+#design: 0,0,107,43,potential,600,potential_1
+#design: 0,0,108,0,target,600,target_1
+#design: 0,0,109,99,potential,600,potential_4
+#design: 0,0,110,428,bottom_only,600,bottom_only_5
+#design: 0,0,111,113,potential,600,potential_4
+#design: 0,0,112,413,bottom_only,600,bottom_only_5
+#design: 0,0,113,444,bottom_only,600,bottom_only_6
+#design: 0,0,114,315,bottom_only,600,bottom_only_1
+#design: 0,0,115,5,target,600,target_1
+#design: 0,0,116,405,bottom_only,600,bottom_only_4
+#design: 0,0,117,26,potential,600,potential_1
+#design: 0,0,118,357,bottom_only,600,bottom_only_2
+#design: 0,0,119,299,no_potential,600,no_potential_6
+#design: 0,0,120,334,bottom_only,600,bottom_only_1
+#design: 0,0,121,362,bottom_only,600,bottom_only_3
+#design: 0,0,122,376,bottom_only,600,bottom_only_3
+#design: 0,0,123,4,target,600,target_1
+#design: 0,0,124,117,potential,600,potential_4
+#design: 0,0,125,28,potential,600,potential_1
+#design: 0,0,126,20,target,600,target_1
+#design: 0,0,127,238,no_potential,600,no_potential_3
+#design: 0,0,128,84,potential,600,potential_3
+#design: 0,0,129,254,no_potential,600,no_potential_4
+#design: 0,0,130,331,bottom_only,600,bottom_only_1
+#design: 0,0,131,101,potential,600,potential_4
+#design: 0,0,132,128,potential,600,potential_5
+#design: 0,0,133,407,bottom_only,600,bottom_only_4
+#design: 0,0,134,402,bottom_only,600,bottom_only_4
+#design: 0,0,135,118,potential,600,potential_4
+#design: 0,0,136,7,target,600,target_1
+#design: 0,0,137,164,potential,600,potential_6
+#design: 0,0,138,21,target,600,target_1
+#design: 0,0,139,8,target,600,target_1
+#design: 0,0,140,174,no_potential,600,no_potential_1
+#design: 0,0,141,255,no_potential,600,no_potential_4
+#design: 0,0,142,244,no_potential,600,no_potential_4
+#design: 0,0,143,235,no_potential,600,no_potential_3
+#design: 0,0,144,219,no_potential,600,no_potential_3
+#design: 0,0,145,317,bottom_only,600,bottom_only_1
+#design: 0,0,146,349,bottom_only,600,bottom_only_2
+#design: 0,0,147,383,bottom_only,600,bottom_only_3
+#design: 0,0,148,194,no_potential,600,no_potential_2
+#design: 0,0,149,211,no_potential,600,no_potential_2
+#design: 0,0,150,58,potential,600,potential_2
+#design: 0,0,151,205,no_potential,600,no_potential_2
+#design: 0,0,152,341,bottom_only,600,bottom_only_2
+#design: 0,0,153,100,potential,600,potential_4
+#design: 0,0,154,287,no_potential,600,no_potential_5
+#design: 0,0,155,169,no_potential,600,no_potential_1
+#design: 0,0,156,237,no_potential,600,no_potential_3
+#design: 0,0,157,149,potential,600,potential_6
+#design: 0,0,158,234,no_potential,600,no_potential_3
+#design: 0,0,159,198,no_potential,600,no_potential_2
+#design: 0,0,160,251,no_potential,600,no_potential_4
+#design: 0,0,161,425,bottom_only,600,bottom_only_5
+#design: 0,0,162,263,no_potential,600,no_potential_4
+#design: 0,0,163,248,no_potential,600,no_potential_4
+#design: 0,0,164,271,no_potential,600,no_potential_5
+#design: 0,0,165,454,bottom_only,600,bottom_only_6
+#design: 0,0,166,260,no_potential,600,no_potential_4
+#design: 0,0,167,409,bottom_only,600,bottom_only_5
+#design: 0,0,168,261,no_potential,600,no_potential_4
+#design: 0,0,169,216,no_potential,600,no_potential_3
+#design: 0,0,170,88,potential,600,potential_3
+#design: 0,0,171,326,bottom_only,600,bottom_only_1
+#design: 0,0,172,446,bottom_only,600,bottom_only_6
+#design: 0,0,173,404,bottom_only,600,bottom_only_4
+#design: 0,0,174,327,bottom_only,600,bottom_only_1
+#design: 0,0,175,141,potential,600,potential_5
+#design: 0,0,176,397,bottom_only,600,bottom_only_4
+#design: 0,0,177,249,no_potential,600,no_potential_4
+#design: 0,0,178,109,potential,600,potential_4
+#design: 0,0,179,190,no_potential,600,no_potential_1
+#design: 0,0,180,120,potential,600,potential_5
+#design: 0,0,181,180,no_potential,600,no_potential_1
+#design: 0,0,182,94,potential,600,potential_3
+#design: 0,0,183,135,potential,600,potential_5
+#design: 0,0,184,239,no_potential,600,no_potential_3
+#design: 0,0,185,269,no_potential,600,no_potential_5
+#design: 0,0,186,292,no_potential,600,no_potential_6
+#design: 0,0,187,342,bottom_only,600,bottom_only_2
+#design: 0,0,188,115,potential,600,potential_4
+#design: 0,0,189,240,no_potential,600,no_potential_4
+#design: 0,0,190,230,no_potential,600,no_potential_3
+#design: 0,0,191,137,potential,600,potential_5
+#design: 0,0,192,78,potential,600,potential_3
+#design: 0,0,193,232,no_potential,600,no_potential_3
+#design: 0,0,194,391,bottom_only,600,bottom_only_4
+#design: 0,0,195,220,no_potential,600,no_potential_3
+#design: 0,0,196,385,bottom_only,600,bottom_only_4
+#design: 0,0,197,19,target,600,target_1
+#design: 0,0,198,166,potential,600,potential_6
+#design: 0,0,199,90,potential,600,potential_3
+#design: 0,0,200,302,no_potential,600,no_potential_6
+#design: 0,0,201,352,bottom_only,600,bottom_only_2
+#design: 0,0,202,290,no_potential,600,no_potential_6
+#design: 0,0,203,346,bottom_only,600,bottom_only_2
+#design: 0,0,204,200,no_potential,600,no_potential_2
+#design: 0,0,205,116,potential,600,potential_4
+#design: 0,0,206,112,potential,600,potential_4
+#design: 0,0,207,231,no_potential,600,no_potential_3
+#design: 0,0,208,140,potential,600,potential_5
+#design: 0,0,209,210,no_potential,600,no_potential_2
+#design: 0,0,210,294,no_potential,600,no_potential_6
+#design: 0,0,211,145,potential,600,potential_6
+#design: 0,0,212,418,bottom_only,600,bottom_only_5
+#design: 0,0,213,159,potential,600,potential_6
+#design: 0,0,214,10,target,600,target_1
+#design: 0,0,215,356,bottom_only,600,bottom_only_2
+#design: 0,0,216,110,potential,600,potential_4
+#design: 0,0,217,306,no_potential,600,no_potential_6
+#design: 0,0,218,133,potential,600,potential_5
+#design: 0,0,219,136,potential,600,potential_5
+#design: 0,0,220,61,potential,600,potential_2
+#design: 0,0,221,282,no_potential,600,no_potential_5
+#design: 0,0,222,152,potential,600,potential_6
+#design: 0,0,223,416,bottom_only,600,bottom_only_5
+#design: 0,0,224,122,potential,600,potential_5
+#design: 0,0,225,107,potential,600,potential_4
+#design: 0,0,226,226,no_potential,600,no_potential_3
+#design: 0,0,227,396,bottom_only,600,bottom_only_4
+#design: 0,0,228,143,potential,600,potential_5
+#design: 0,0,229,403,bottom_only,600,bottom_only_4
+#design: 0,0,230,448,bottom_only,600,bottom_only_6
+#design: 0,0,231,6,target,600,target_1
+#design: 0,0,232,253,no_potential,600,no_potential_4
+#design: 0,0,233,40,potential,600,potential_1
+#design: 0,0,234,305,no_potential,600,no_potential_6
+#design: 0,0,235,49,potential,600,potential_2
+#design: 0,0,236,73,potential,600,potential_3
+#design: 0,0,237,246,no_potential,600,no_potential_4
+#design: 0,0,238,400,bottom_only,600,bottom_only_4
+#design: 0,0,239,153,potential,600,potential_6
+#design: 0,0,240,296,no_potential,600,no_potential_6
+#design: 0,0,241,386,bottom_only,600,bottom_only_4
+#design: 0,0,242,432,bottom_only,600,bottom_only_6
+#design: 0,0,243,426,bottom_only,600,bottom_only_5
+#design: 0,0,244,156,potential,600,potential_6
+#design: 0,0,245,258,no_potential,600,no_potential_4
+#design: 0,0,246,274,no_potential,600,no_potential_5
+#design: 0,0,247,70,potential,600,potential_2
+#design: 0,0,248,32,potential,600,potential_1
+#design: 0,0,249,197,no_potential,600,no_potential_2
+#design: 0,0,250,119,potential,600,potential_4
+#design: 0,0,251,39,potential,600,potential_1
+#design: 0,0,252,324,bottom_only,600,bottom_only_1
+#design: 0,0,253,301,no_potential,600,no_potential_6
+#design: 0,0,254,281,no_potential,600,no_potential_5
+#design: 0,0,255,417,bottom_only,600,bottom_only_5
+#design: 0,0,256,64,potential,600,potential_2
+#design: 0,0,257,29,potential,600,potential_1
+#design: 0,0,258,74,potential,600,potential_3
+#design: 0,0,259,286,no_potential,600,no_potential_5
+#design: 0,0,260,154,potential,600,potential_6
+#design: 0,0,261,257,no_potential,600,no_potential_4
+#design: 0,0,262,275,no_potential,600,no_potential_5
+#design: 0,0,263,370,bottom_only,600,bottom_only_3
+#design: 0,0,264,412,bottom_only,600,bottom_only_5
+#design: 0,0,265,77,potential,600,potential_3
+#design: 0,0,266,431,bottom_only,600,bottom_only_5
+#design: 0,0,267,75,potential,600,potential_3
+#design: 0,0,268,207,no_potential,600,no_potential_2
+#design: 0,0,269,360,bottom_only,600,bottom_only_3
+#design: 0,0,270,142,potential,600,potential_5
+#design: 0,0,271,102,potential,600,potential_4
+#design: 0,0,272,25,potential,600,potential_1
+#design: 0,0,273,215,no_potential,600,no_potential_2
+#design: 0,0,274,34,potential,600,potential_1
+#design: 0,0,275,236,no_potential,600,no_potential_3
+#design: 0,0,276,131,potential,600,potential_5
+#design: 0,0,277,106,potential,600,potential_4
+#design: 0,0,278,17,target,600,target_1
+#design: 0,0,279,127,potential,600,potential_5
+#design: 0,0,280,387,bottom_only,600,bottom_only_4
+#design: 0,0,281,449,bottom_only,600,bottom_only_6
+#design: 0,0,282,173,no_potential,600,no_potential_1
+#design: 0,0,283,60,potential,600,potential_2
+#design: 0,0,284,322,bottom_only,600,bottom_only_1
+#design: 0,0,285,312,bottom_only,600,bottom_only_1
+#design: 0,0,286,340,bottom_only,600,bottom_only_2
+#design: 0,0,287,121,potential,600,potential_5
+#design: 0,0,288,104,potential,600,potential_4
+#design: 0,0,289,95,potential,600,potential_3
+#design: 0,0,290,93,potential,600,potential_3
+#design: 0,0,291,22,target,600,target_1
+#design: 0,0,292,9,target,600,target_1
+#design: 0,0,293,277,no_potential,600,no_potential_5
+#design: 0,0,294,148,potential,600,potential_6
+#design: 0,0,295,374,bottom_only,600,bottom_only_3
+#design: 0,0,296,208,no_potential,600,no_potential_2
+#design: 0,0,297,69,potential,600,potential_2
+#design: 0,0,298,87,potential,600,potential_3
+#design: 0,0,299,56,potential,600,potential_2
+#design: 0,0,300,50,potential,600,potential_2
+#design: 0,0,301,264,no_potential,600,no_potential_5
+#design: 0,0,302,375,bottom_only,600,bottom_only_3
+#design: 0,0,303,196,no_potential,600,no_potential_2
+#design: 0,0,304,384,bottom_only,600,bottom_only_4
+#design: 0,0,305,182,no_potential,600,no_potential_1
+#design: 0,0,306,441,bottom_only,600,bottom_only_6
+#design: 0,0,307,423,bottom_only,600,bottom_only_5
+#design: 0,0,308,276,no_potential,600,no_potential_5
+#design: 0,0,309,424,bottom_only,600,bottom_only_5
+#design: 0,0,310,30,potential,600,potential_1
+#design: 0,0,311,184,no_potential,600,no_potential_1
+#design: 0,0,312,227,no_potential,600,no_potential_3
+#design: 0,0,313,52,potential,600,potential_2
+#design: 0,0,314,256,no_potential,600,no_potential_4
+#design: 0,0,315,96,potential,600,potential_4
+#design: 0,0,316,259,no_potential,600,no_potential_4
+#design: 0,0,317,175,no_potential,600,no_potential_1
+#design: 0,0,318,47,potential,600,potential_1
+#design: 0,0,319,183,no_potential,600,no_potential_1
+#design: 0,0,320,14,target,600,target_1
+#design: 0,0,321,450,bottom_only,600,bottom_only_6
+#design: 0,0,322,339,bottom_only,600,bottom_only_2
+#design: 0,0,323,172,no_potential,600,no_potential_1
+#design: 0,0,324,381,bottom_only,600,bottom_only_3
+#design: 0,0,325,377,bottom_only,600,bottom_only_3
+#design: 0,0,326,380,bottom_only,600,bottom_only_3
+#design: 0,0,327,414,bottom_only,600,bottom_only_5
+#design: 0,0,328,138,potential,600,potential_5
+#design: 0,0,329,303,no_potential,600,no_potential_6
+#design: 0,0,330,408,bottom_only,600,bottom_only_5
+#design: 0,0,331,171,no_potential,600,no_potential_1
+#design: 0,0,332,436,bottom_only,600,bottom_only_6
+#design: 0,0,333,199,no_potential,600,no_potential_2
+#design: 0,0,334,126,potential,600,potential_5
+#design: 0,0,335,347,bottom_only,600,bottom_only_2
+#design: 0,0,336,98,potential,600,potential_4
+#design: 0,0,337,308,no_potential,600,no_potential_6
+#design: 0,0,338,366,bottom_only,600,bottom_only_3
+#design: 0,0,339,267,no_potential,600,no_potential_5
+#design: 0,0,340,270,no_potential,600,no_potential_5
+#design: 0,0,341,314,bottom_only,600,bottom_only_1
+#design: 0,0,342,97,potential,600,potential_4
+#design: 0,0,343,212,no_potential,600,no_potential_2
+#design: 0,0,344,130,potential,600,potential_5
+#design: 0,0,345,12,target,600,target_1
+#design: 0,0,346,92,potential,600,potential_3
+#design: 0,0,347,285,no_potential,600,no_potential_5
+#design: 0,0,348,455,bottom_only,600,bottom_only_6
+#design: 0,0,349,81,potential,600,potential_3
+#design: 0,0,350,18,target,600,target_1
+#design: 0,0,351,279,no_potential,600,no_potential_5
+#design: 0,0,352,163,potential,600,potential_6
+#design: 0,0,353,35,potential,600,potential_1
+#design: 0,0,354,330,bottom_only,600,bottom_only_1
+#design: 0,0,355,222,no_potential,600,no_potential_3
+#design: 0,0,356,388,bottom_only,600,bottom_only_4
+#design: 0,0,357,411,bottom_only,600,bottom_only_5
+#design: 0,0,358,185,no_potential,600,no_potential_1
+#design: 0,0,359,243,no_potential,600,no_potential_4
+#design: 0,0,360,66,potential,600,potential_2
+#design: 0,0,361,188,no_potential,600,no_potential_1
+#design: 0,0,362,369,bottom_only,600,bottom_only_3
+#design: 0,0,363,378,bottom_only,600,bottom_only_3
+#design: 0,0,364,354,bottom_only,600,bottom_only_2
+#design: 0,0,365,46,potential,600,potential_1
+#design: 0,0,366,151,potential,600,potential_6
+#design: 0,0,367,447,bottom_only,600,bottom_only_6
+#design: 0,0,368,445,bottom_only,600,bottom_only_6
+#design: 0,0,369,392,bottom_only,600,bottom_only_4
+#design: 0,0,370,157,potential,600,potential_6
+#design: 0,0,371,442,bottom_only,600,bottom_only_6
+#design: 0,0,372,33,potential,600,potential_1
+#design: 0,0,373,433,bottom_only,600,bottom_only_6
+#design: 0,0,374,371,bottom_only,600,bottom_only_3
+#design: 0,0,375,55,potential,600,potential_2
+#design: 0,0,376,318,bottom_only,600,bottom_only_1
+#design: 0,0,377,358,bottom_only,600,bottom_only_2
+#design: 0,0,378,80,potential,600,potential_3
+#design: 0,0,379,125,potential,600,potential_5
+#design: 0,0,380,15,target,600,target_1
+#design: 0,0,381,289,no_potential,600,no_potential_6
+#design: 0,0,382,38,potential,600,potential_1
+#design: 0,0,383,283,no_potential,600,no_potential_5
+#design: 0,0,384,134,potential,600,potential_5
+#design: 0,0,385,272,no_potential,600,no_potential_5
+#design: 0,0,386,437,bottom_only,600,bottom_only_6
+#design: 0,0,387,123,potential,600,potential_5
+#design: 0,0,388,399,bottom_only,600,bottom_only_4
+#design: 0,0,389,268,no_potential,600,no_potential_5
+#design: 0,0,390,429,bottom_only,600,bottom_only_5
+#design: 0,0,391,51,potential,600,potential_2
+#design: 0,0,392,124,potential,600,potential_5
+#design: 0,0,393,323,bottom_only,600,bottom_only_1
+#design: 0,0,394,202,no_potential,600,no_potential_2
+#design: 0,0,395,229,no_potential,600,no_potential_3
+#design: 0,0,396,394,bottom_only,600,bottom_only_4
+#design: 0,0,397,419,bottom_only,600,bottom_only_5
+#design: 0,0,398,3,target,600,target_1
+#design: 0,0,399,368,bottom_only,600,bottom_only_3
+#design: 0,0,400,111,potential,600,potential_4
+#design: 0,0,401,328,bottom_only,600,bottom_only_1
+#design: 0,0,402,221,no_potential,600,no_potential_3
+#design: 0,0,403,401,bottom_only,600,bottom_only_4
+#design: 0,0,404,420,bottom_only,600,bottom_only_5
+#design: 0,0,405,37,potential,600,potential_1
+#design: 0,0,406,280,no_potential,600,no_potential_5
+#design: 0,0,407,284,no_potential,600,no_potential_5
+#design: 0,0,408,350,bottom_only,600,bottom_only_2
+#design: 0,0,409,333,bottom_only,600,bottom_only_1
+#design: 0,0,410,345,bottom_only,600,bottom_only_2
+#design: 0,0,411,105,potential,600,potential_4
+#design: 0,0,412,415,bottom_only,600,bottom_only_5
+#design: 0,0,413,336,bottom_only,600,bottom_only_2
+#design: 0,0,414,440,bottom_only,600,bottom_only_6
+#design: 0,0,415,218,no_potential,600,no_potential_3
+#design: 0,0,416,76,potential,600,potential_3
+#design: 0,0,417,45,potential,600,potential_1
+#design: 0,0,418,146,potential,600,potential_6
+#design: 0,0,419,155,potential,600,potential_6
+#design: 0,0,420,83,potential,600,potential_3
+#design: 0,0,421,79,potential,600,potential_3
+#design: 0,0,422,359,bottom_only,600,bottom_only_2
+#design: 0,0,423,228,no_potential,600,no_potential_3
+#design: 0,0,424,53,potential,600,potential_2
+#design: 0,0,425,300,no_potential,600,no_potential_6
+#design: 0,0,426,332,bottom_only,600,bottom_only_1
+#design: 0,0,427,320,bottom_only,600,bottom_only_1
+#design: 0,0,428,266,no_potential,600,no_potential_5
+#design: 0,0,429,189,no_potential,600,no_potential_1
+#design: 0,0,430,233,no_potential,600,no_potential_3
+#design: 0,0,431,430,bottom_only,600,bottom_only_5
+#design: 0,0,432,390,bottom_only,600,bottom_only_4
+#design: 0,0,433,398,bottom_only,600,bottom_only_4
+#design: 0,0,434,103,potential,600,potential_4
+#design: 0,0,435,85,potential,600,potential_3
+#design: 0,0,436,353,bottom_only,600,bottom_only_2
+#design: 0,0,437,161,potential,600,potential_6
+#design: 0,0,438,209,no_potential,600,no_potential_2
+#design: 0,0,439,41,potential,600,potential_1
+#design: 0,0,440,344,bottom_only,600,bottom_only_2
+#design: 0,0,441,410,bottom_only,600,bottom_only_5
+#design: 0,0,442,453,bottom_only,600,bottom_only_6
+#design: 0,0,443,373,bottom_only,600,bottom_only_3
+#design: 0,0,444,89,potential,600,potential_3
+#design: 0,0,445,181,no_potential,600,no_potential_1
+#design: 0,0,446,321,bottom_only,600,bottom_only_1
+#design: 0,0,447,422,bottom_only,600,bottom_only_5
+#design: 0,0,448,2,target,600,target_1
+#design: 0,0,449,343,bottom_only,600,bottom_only_2
+#design: 0,0,450,108,potential,600,potential_4
+#design: 0,0,451,42,potential,600,potential_1
+#design: 0,0,452,158,potential,600,potential_6
+#design: 0,0,453,139,potential,600,potential_5
+#design: 0,0,454,250,no_potential,600,no_potential_4
+#design: 0,0,455,435,bottom_only,600,bottom_only_6
+10880,design,logged,
+10880,Experiment,started
+10898,Stimulus,presented,20
+11357,Keyboard,received,32,wait
+11364,Stimulus,presented,21
+12091,Keyboard,received,32,wait
+12445,Stimulus,presented,15
+12932,Keyboard,received,32,wait
+12949,Stimulus,presented,19
+14164,Stimulus,presented,24
+14678,Stimulus,presented,17
+15278,Keyboard,received,None,wait
+15295,Stimulus,presented,19
+16513,Stimulus,presented,23
+17029,Stimulus,presented,17
+17489,Keyboard,received,32,wait
+17496,Stimulus,presented,19
+18714,Stimulus,presented,24
+19229,Stimulus,presented,1
+19829,Keyboard,received,None,wait
+19846,Stimulus,presented,19
+21063,Stimulus,presented,23
+21579,Stimulus,presented,18
+22175,Keyboard,received,32,wait
+22179,Stimulus,presented,19
+23397,Stimulus,presented,23
+23912,Stimulus,presented,0
+24512,Keyboard,received,None,wait
+24529,Stimulus,presented,19
+25747,Stimulus,presented,23
+26262,Stimulus,presented,7
+26707,Keyboard,received,32,wait
+26713,Stimulus,presented,19
+27932,Stimulus,presented,23
+28446,Stimulus,presented,7
+28893,Keyboard,received,32,wait
+28896,Stimulus,presented,19
+30114,Stimulus,presented,23
+30629,Stimulus,presented,12
+31229,Keyboard,received,None,wait
+31246,Stimulus,presented,19
+32464,Stimulus,presented,23
+32979,Stimulus,presented,15
+33536,Keyboard,received,32,wait
+33546,Stimulus,presented,19
+34764,Stimulus,presented,24
+35279,Stimulus,presented,15
+35879,Keyboard,received,None,wait
+35896,Stimulus,presented,19
+37115,Stimulus,presented,23
+37629,Stimulus,presented,17
+38229,Keyboard,received,None,wait
+38246,Stimulus,presented,19
+39465,Stimulus,presented,23
+39980,Stimulus,presented,2
+40580,Keyboard,received,None,wait
+40597,Stimulus,presented,19
+41815,Stimulus,presented,23
+42329,Stimulus,presented,15
+42796,Keyboard,received,32,wait
+42813,Stimulus,presented,19
+44032,Stimulus,presented,24
+44546,Stimulus,presented,3
+45146,Keyboard,received,None,wait
+45164,Stimulus,presented,19
+46382,Stimulus,presented,23
+46896,Stimulus,presented,4
+47496,Keyboard,received,None,wait
+47514,Stimulus,presented,19
+48732,Stimulus,presented,23
+49247,Stimulus,presented,7
+49755,Keyboard,received,32,wait
+49763,Stimulus,presented,19
+50980,Stimulus,presented,23
+51496,Stimulus,presented,2
+52096,Keyboard,received,None,wait
+52113,Stimulus,presented,19
+53331,Stimulus,presented,23
+53846,Stimulus,presented,2
+54447,Keyboard,received,None,wait
+54464,Stimulus,presented,19
+55681,Stimulus,presented,23
+56197,Stimulus,presented,13
+56797,Keyboard,received,None,wait
+56814,Stimulus,presented,19
+58031,Stimulus,presented,23
+58547,Stimulus,presented,1
+59147,Keyboard,received,None,wait
+59163,Stimulus,presented,19
+60381,Stimulus,presented,23
+60897,Stimulus,presented,13
+61497,Keyboard,received,None,wait
+61514,Stimulus,presented,19
+62731,Stimulus,presented,23
+63247,Stimulus,presented,16
+63847,Keyboard,received,None,wait
+63865,Stimulus,presented,19
+65081,Stimulus,presented,23
+65597,Stimulus,presented,8
+66074,Keyboard,received,32,wait
+66081,Stimulus,presented,19
+67299,Stimulus,presented,23
+67814,Stimulus,presented,17
+68414,Keyboard,received,None,wait
+68431,Stimulus,presented,19
+69649,Stimulus,presented,23
+70164,Stimulus,presented,11
+70686,Keyboard,received,32,wait
+70698,Stimulus,presented,19
+71917,Stimulus,presented,23
+72431,Stimulus,presented,6
+73031,Keyboard,received,None,wait
+73049,Stimulus,presented,19
+74274,Stimulus,presented,24
+74781,Stimulus,presented,11
+75287,Keyboard,received,32,wait
+75298,Stimulus,presented,19
+76516,Stimulus,presented,23
+77031,Stimulus,presented,17
+77631,Keyboard,received,None,wait
+77648,Stimulus,presented,19
+78866,Stimulus,presented,23
+79381,Stimulus,presented,7
+79874,Keyboard,received,32,wait
+79881,Stimulus,presented,19
+81098,Stimulus,presented,23
+81615,Stimulus,presented,0
+82215,Keyboard,received,None,wait
+82232,Stimulus,presented,19
+83450,Stimulus,presented,23
+83965,Stimulus,presented,13
+84402,Keyboard,received,32,wait
+84415,Stimulus,presented,19
+85634,Stimulus,presented,24
+86148,Stimulus,presented,6
+86616,Keyboard,received,32,wait
+86632,Stimulus,presented,19
+87850,Stimulus,presented,23
+88365,Stimulus,presented,13
+88813,Keyboard,received,32,wait
+88832,Stimulus,presented,19
+90051,Stimulus,presented,24
+90564,Stimulus,presented,12
+91164,Keyboard,received,None,wait
+91182,Stimulus,presented,19
+92399,Stimulus,presented,23
+92915,Stimulus,presented,2
+93515,Keyboard,received,None,wait
+93533,Stimulus,presented,19
+94750,Stimulus,presented,23
+95265,Stimulus,presented,14
+95865,Keyboard,received,None,wait
+95882,Stimulus,presented,19
+97100,Stimulus,presented,23
+97615,Stimulus,presented,0
+98215,Keyboard,received,None,wait
+98232,Stimulus,presented,19
+99450,Stimulus,presented,23
+99965,Stimulus,presented,6
+100565,Keyboard,received,None,wait
+100583,Stimulus,presented,19
+101799,Stimulus,presented,24
+102315,Stimulus,presented,12
+102915,Keyboard,received,None,wait
+102933,Stimulus,presented,19
+104150,Stimulus,presented,23
+104665,Stimulus,presented,11
+105086,Keyboard,received,32,wait
+105099,Stimulus,presented,19
+106317,Stimulus,presented,23
+106832,Stimulus,presented,6
+107245,Keyboard,received,32,wait
+107248,Stimulus,presented,19
+108467,Stimulus,presented,23
+108982,Stimulus,presented,5
+109582,Keyboard,received,None,wait
+109599,Stimulus,presented,19
+110818,Stimulus,presented,23
+111333,Stimulus,presented,13
+111933,Keyboard,received,None,wait
+111950,Stimulus,presented,19
+113166,Stimulus,presented,23
+113682,Stimulus,presented,16
+114282,Keyboard,received,None,wait
+114300,Stimulus,presented,19
+115518,Stimulus,presented,23
+116033,Stimulus,presented,1
+116633,Keyboard,received,None,wait
+116650,Stimulus,presented,19
+117868,Stimulus,presented,23
+118383,Stimulus,presented,2
+118983,Keyboard,received,None,wait
+119000,Stimulus,presented,19
+120218,Stimulus,presented,23
+120733,Stimulus,presented,8
+121194,Keyboard,received,32,wait
+121200,Stimulus,presented,19
+122417,Stimulus,presented,23
+122932,Stimulus,presented,8
+123365,Keyboard,received,32,wait
+123383,Stimulus,presented,19
+124601,Stimulus,presented,23
+125116,Stimulus,presented,18
+125716,Keyboard,received,None,wait
+125733,Stimulus,presented,19
+126957,Stimulus,presented,24
+127467,Stimulus,presented,17
+128067,Keyboard,received,None,wait
+128084,Stimulus,presented,19
+129301,Stimulus,presented,23
+129816,Stimulus,presented,5
+130416,Keyboard,received,None,wait
+130434,Stimulus,presented,19
+131652,Stimulus,presented,23
+132167,Stimulus,presented,8
+132594,Keyboard,received,32,wait
+132600,Stimulus,presented,19
+133819,Stimulus,presented,23
+134333,Stimulus,presented,5
+134933,Keyboard,received,None,wait
+134950,Stimulus,presented,19
+136169,Stimulus,presented,23
+136684,Stimulus,presented,0
+137284,Keyboard,received,None,wait
+137301,Stimulus,presented,19
+138518,Stimulus,presented,23
+139033,Stimulus,presented,17
+139633,Keyboard,received,None,wait
+139651,Stimulus,presented,19
+140869,Stimulus,presented,23
+141383,Stimulus,presented,13
+141983,Keyboard,received,None,wait
+142001,Stimulus,presented,19
+143218,Stimulus,presented,23
+143734,Stimulus,presented,11
+144215,Keyboard,received,32,wait
+144233,Stimulus,presented,19
+145451,Stimulus,presented,23
+145967,Stimulus,presented,13
+146567,Keyboard,received,None,wait
+146584,Stimulus,presented,19
+147802,Stimulus,presented,23
+148318,Stimulus,presented,5
+148918,Keyboard,received,None,wait
+148935,Stimulus,presented,19
+150153,Stimulus,presented,23
+150667,Stimulus,presented,18
+151142,Keyboard,received,32,wait
+151151,Stimulus,presented,19
+152369,Stimulus,presented,23
+152884,Stimulus,presented,17
+153484,Keyboard,received,None,wait
+153502,Stimulus,presented,19
+154719,Stimulus,presented,23
+155234,Stimulus,presented,0
+155834,Keyboard,received,None,wait
+155851,Stimulus,presented,19
+157070,Stimulus,presented,23
+157584,Stimulus,presented,6
+157957,Keyboard,received,32,wait
+157968,Stimulus,presented,19
+159186,Stimulus,presented,23
+159701,Stimulus,presented,2
+160301,Keyboard,received,None,wait
+160318,Stimulus,presented,19
+161537,Stimulus,presented,23
+162051,Stimulus,presented,10
+162500,Keyboard,received,32,wait
+162518,Stimulus,presented,19
+163736,Stimulus,presented,23
+164251,Stimulus,presented,3
+164852,Keyboard,received,None,wait
+164868,Stimulus,presented,19
+166087,Stimulus,presented,23
+166601,Stimulus,presented,3
+167201,Keyboard,received,None,wait
+167218,Stimulus,presented,19
+168438,Stimulus,presented,23
+168951,Stimulus,presented,17
+169552,Keyboard,received,None,wait
+169569,Stimulus,presented,19
+170787,Stimulus,presented,23
+171302,Stimulus,presented,14
+171843,Keyboard,received,32,wait
+171852,Stimulus,presented,19
+173077,Stimulus,presented,24
+173585,Stimulus,presented,7
+174061,Keyboard,received,32,wait
+174068,Stimulus,presented,19
+175289,Stimulus,presented,23
+175801,Stimulus,presented,7
+176230,Keyboard,received,32,wait
+176236,Stimulus,presented,19
+177453,Stimulus,presented,23
+177969,Stimulus,presented,9
+178472,Keyboard,received,32,wait
+178485,Stimulus,presented,19
+179703,Stimulus,presented,23
+180219,Stimulus,presented,14
+180819,Keyboard,received,None,wait
+180835,Stimulus,presented,19
+182053,Stimulus,presented,23
+182569,Stimulus,presented,12
+183020,Keyboard,received,32,wait
+183035,Stimulus,presented,19
+184254,Stimulus,presented,24
+184769,Stimulus,presented,11
+185227,Keyboard,received,32,wait
+185236,Stimulus,presented,19
+186453,Stimulus,presented,23
+186969,Stimulus,presented,2
+187569,Keyboard,received,None,wait
+187586,Stimulus,presented,19
+188803,Stimulus,presented,23
+189319,Stimulus,presented,12
+189919,Keyboard,received,None,wait
+189936,Stimulus,presented,19
+191153,Stimulus,presented,23
+191669,Stimulus,presented,7
+192140,Keyboard,received,32,wait
+192153,Stimulus,presented,19
+193371,Stimulus,presented,23
+193886,Stimulus,presented,13
+194486,Keyboard,received,None,wait
+194504,Stimulus,presented,19
+195721,Stimulus,presented,23
+196236,Stimulus,presented,15
+196836,Keyboard,received,None,wait
+196853,Stimulus,presented,19
+198071,Stimulus,presented,23
+198586,Stimulus,presented,12
+199186,Keyboard,received,None,wait
+199204,Stimulus,presented,19
+200422,Stimulus,presented,23
+200937,Stimulus,presented,7
+201414,Keyboard,received,32,wait
+201420,Stimulus,presented,19
+202638,Stimulus,presented,23
+203153,Stimulus,presented,5
+203753,Keyboard,received,None,wait
+203770,Stimulus,presented,19
+204988,Stimulus,presented,23
+205503,Stimulus,presented,2
+206103,Keyboard,received,None,wait
+206120,Stimulus,presented,19
+207339,Stimulus,presented,23
+207854,Stimulus,presented,15
+208454,Keyboard,received,None,wait
+208471,Stimulus,presented,19
+209689,Stimulus,presented,23
+210203,Stimulus,presented,13
+210803,Keyboard,received,None,wait
+210820,Stimulus,presented,19
+212038,Stimulus,presented,23
+212553,Stimulus,presented,12
+213153,Keyboard,received,None,wait
+213170,Stimulus,presented,19
+214388,Stimulus,presented,23
+214903,Stimulus,presented,7
+215486,Keyboard,received,32,wait
+215504,Stimulus,presented,19
+216721,Stimulus,presented,23
+217237,Stimulus,presented,5
+217837,Keyboard,received,None,wait
+217854,Stimulus,presented,19
+219071,Stimulus,presented,23
+219587,Stimulus,presented,16
+220187,Keyboard,received,None,wait
+220205,Stimulus,presented,19
+221421,Stimulus,presented,23
+221937,Stimulus,presented,18
+222537,Keyboard,received,None,wait
+222553,Stimulus,presented,19
+223774,Stimulus,presented,24
+224288,Stimulus,presented,11
+224790,Keyboard,received,32,wait
+224804,Stimulus,presented,19
+226022,Stimulus,presented,23
+226537,Stimulus,presented,7
+227093,Keyboard,received,32,wait
+227104,Stimulus,presented,19
+228322,Stimulus,presented,23
+228837,Stimulus,presented,14
+229437,Keyboard,received,None,wait
+229454,Stimulus,presented,19
+230672,Stimulus,presented,23
+231188,Stimulus,presented,17
+231788,Keyboard,received,None,wait
+231805,Stimulus,presented,19
+233022,Stimulus,presented,23
+233538,Stimulus,presented,18
+234054,Keyboard,received,32,wait
+234071,Stimulus,presented,19
+235290,Stimulus,presented,23
+235805,Stimulus,presented,11
+236236,Keyboard,received,32,wait
+236255,Stimulus,presented,19
+237472,Stimulus,presented,23
+237988,Stimulus,presented,1
+238588,Keyboard,received,None,wait
+238605,Stimulus,presented,19
+239822,Stimulus,presented,23
+240338,Stimulus,presented,12
+240938,Keyboard,received,None,wait
+240955,Stimulus,presented,19
+242172,Stimulus,presented,23
+242688,Stimulus,presented,1
+243288,Keyboard,received,None,wait
+243305,Stimulus,presented,19
+244522,Stimulus,presented,23
+245037,Stimulus,presented,3
+245637,Keyboard,received,None,wait
+245655,Stimulus,presented,19
+246872,Stimulus,presented,23
+247389,Stimulus,presented,17
+247989,Keyboard,received,None,wait
+248004,Stimulus,presented,19
+249222,Stimulus,presented,23
+249738,Stimulus,presented,12
+250338,Keyboard,received,None,wait
+250355,Stimulus,presented,19
+251572,Stimulus,presented,23
+252089,Stimulus,presented,4
+252689,Keyboard,received,None,wait
+252705,Stimulus,presented,19
+253923,Stimulus,presented,23
+254439,Stimulus,presented,10
+254978,Keyboard,received,32,wait
+254989,Stimulus,presented,19
+256206,Stimulus,presented,23
+256722,Stimulus,presented,0
+257322,Keyboard,received,None,wait
+257339,Stimulus,presented,19
+258556,Stimulus,presented,23
+259072,Stimulus,presented,6
+259505,Keyboard,received,32,wait
+259523,Stimulus,presented,19
+260740,Stimulus,presented,23
+261255,Stimulus,presented,18
+261855,Keyboard,received,None,wait
+261872,Stimulus,presented,19
+263090,Stimulus,presented,24
+263606,Stimulus,presented,9
+264106,Keyboard,received,32,wait
+264123,Stimulus,presented,19
+265340,Stimulus,presented,23
+265855,Stimulus,presented,4
+266455,Keyboard,received,None,wait
+266473,Stimulus,presented,19
+267690,Stimulus,presented,23
+268206,Stimulus,presented,9
+268617,Keyboard,received,32,wait
+268623,Stimulus,presented,19
+269842,Stimulus,presented,23
+270356,Stimulus,presented,4
+270956,Keyboard,received,None,wait
+270974,Stimulus,presented,19
+272190,Stimulus,presented,23
+272706,Stimulus,presented,5
+273306,Keyboard,received,None,wait
+273324,Stimulus,presented,19
+274540,Stimulus,presented,23
+275056,Stimulus,presented,0
+275656,Keyboard,received,None,wait
+275672,Stimulus,presented,19
+276891,Stimulus,presented,23
+277406,Stimulus,presented,18
+278006,Keyboard,received,None,wait
+278023,Stimulus,presented,19
+279241,Stimulus,presented,24
+279756,Stimulus,presented,3
+280226,Keyboard,received,32,wait
+280240,Stimulus,presented,19
+281458,Stimulus,presented,24
+281973,Stimulus,presented,6
+282467,Keyboard,received,32,wait
+282474,Stimulus,presented,19
+283692,Stimulus,presented,23
+284207,Stimulus,presented,1
+284807,Keyboard,received,None,wait
+284823,Stimulus,presented,19
+286042,Stimulus,presented,23
+286557,Stimulus,presented,17
+287157,Keyboard,received,None,wait
+287173,Stimulus,presented,19
+288392,Stimulus,presented,23
+288907,Stimulus,presented,0
+289507,Keyboard,received,None,wait
+289523,Stimulus,presented,19
+290742,Stimulus,presented,23
+291257,Stimulus,presented,2
+291857,Keyboard,received,None,wait
+291874,Stimulus,presented,19
+293092,Stimulus,presented,23
+293607,Stimulus,presented,2
+294207,Keyboard,received,None,wait
+294224,Stimulus,presented,19
+295442,Stimulus,presented,23
+295957,Stimulus,presented,18
+296557,Keyboard,received,None,wait
+296573,Stimulus,presented,19
+297792,Stimulus,presented,24
+298307,Stimulus,presented,9
+298885,Keyboard,received,32,wait
+298891,Stimulus,presented,19
+300109,Stimulus,presented,23
+300624,Stimulus,presented,6
+301047,Keyboard,received,32,wait
+301057,Stimulus,presented,19
+302276,Stimulus,presented,23
+302791,Stimulus,presented,18
+303230,Keyboard,received,32,wait
+303240,Stimulus,presented,19
+304460,Stimulus,presented,23
+304974,Stimulus,presented,14
+305574,Keyboard,received,None,wait
+305591,Stimulus,presented,19
+306809,Stimulus,presented,23
+307324,Stimulus,presented,8
+307780,Keyboard,received,32,wait
+307791,Stimulus,presented,19
+309010,Stimulus,presented,23
+309525,Stimulus,presented,15
+310021,Keyboard,received,32,wait
+310024,Stimulus,presented,19
+311242,Stimulus,presented,24
+311758,Stimulus,presented,0
+312358,Keyboard,received,None,wait
+312375,Stimulus,presented,19
+313593,Stimulus,presented,23
+314108,Stimulus,presented,9
+314688,Keyboard,received,32,wait
+314691,Stimulus,presented,19
+315909,Stimulus,presented,23
+316424,Stimulus,presented,10
+316886,Keyboard,received,32,wait
+316891,Stimulus,presented,19
+318110,Stimulus,presented,23
+318624,Stimulus,presented,3
+319225,Keyboard,received,None,wait
+319241,Stimulus,presented,19
+320460,Stimulus,presented,23
+320975,Stimulus,presented,3
+321575,Keyboard,received,None,wait
+321592,Stimulus,presented,19
+322810,Stimulus,presented,23
+323324,Stimulus,presented,9
+323790,Keyboard,received,32,wait
+323809,Stimulus,presented,19
+325027,Stimulus,presented,23
+325542,Stimulus,presented,18
+326142,Keyboard,received,None,wait
+326159,Stimulus,presented,19
+327377,Stimulus,presented,24
+327893,Stimulus,presented,11
+328383,Keyboard,received,32,wait
+328393,Stimulus,presented,19
+329611,Stimulus,presented,23
+330124,Stimulus,presented,18
+330627,Keyboard,received,32,wait
+330642,Stimulus,presented,19
+331861,Stimulus,presented,23
+332375,Stimulus,presented,18
+332703,Keyboard,received,32,wait
+332709,Stimulus,presented,19
+333927,Stimulus,presented,23
+334442,Stimulus,presented,12
+335042,Keyboard,received,None,wait
+335059,Stimulus,presented,19
+336277,Stimulus,presented,23
+336792,Stimulus,presented,15
+337325,Keyboard,received,32,wait
+337342,Stimulus,presented,19
+338561,Stimulus,presented,24
+339076,Stimulus,presented,15
+339525,Keyboard,received,32,wait
+339542,Stimulus,presented,19
+340761,Stimulus,presented,24
+341276,Stimulus,presented,14
+341876,Keyboard,received,None,wait
+341893,Stimulus,presented,19
+343111,Stimulus,presented,23
+343626,Stimulus,presented,14
+344226,Keyboard,received,None,wait
+344242,Stimulus,presented,19
+345461,Stimulus,presented,23
+345976,Stimulus,presented,0
+346576,Keyboard,received,None,wait
+346593,Stimulus,presented,19
+347811,Stimulus,presented,23
+348326,Stimulus,presented,1
+348926,Keyboard,received,None,wait
+348943,Stimulus,presented,19
+350161,Stimulus,presented,23
+350676,Stimulus,presented,2
+351276,Keyboard,received,None,wait
+351292,Stimulus,presented,19
+352511,Stimulus,presented,23
+353026,Stimulus,presented,13
+353626,Keyboard,received,None,wait
+353642,Stimulus,presented,19
+354861,Stimulus,presented,23
+355377,Stimulus,presented,13
+355977,Keyboard,received,None,wait
+355993,Stimulus,presented,19
+357211,Stimulus,presented,23
+357726,Stimulus,presented,7
+358185,Keyboard,received,32,wait
+358193,Stimulus,presented,19
+359411,Stimulus,presented,23
+359926,Stimulus,presented,13
+360527,Keyboard,received,None,wait
+360543,Stimulus,presented,19
+361761,Stimulus,presented,23
+362276,Stimulus,presented,1
+362876,Keyboard,received,None,wait
+362893,Stimulus,presented,19
+364112,Stimulus,presented,23
+364627,Stimulus,presented,9
+365227,Keyboard,received,None,wait
+365243,Stimulus,presented,19
+366462,Stimulus,presented,24
+366977,Stimulus,presented,16
+367577,Keyboard,received,None,wait
+367593,Stimulus,presented,19
+368812,Stimulus,presented,23
+369327,Stimulus,presented,12
+369927,Keyboard,received,None,wait
+369943,Stimulus,presented,19
+371161,Stimulus,presented,23
+371677,Stimulus,presented,14
+372277,Keyboard,received,None,wait
+372293,Stimulus,presented,19
+373512,Stimulus,presented,23
+374027,Stimulus,presented,11
+374537,Keyboard,received,32,wait
+374543,Stimulus,presented,19
+375761,Stimulus,presented,23
+376277,Stimulus,presented,14
+376877,Keyboard,received,None,wait
+376894,Stimulus,presented,19
+378112,Stimulus,presented,23
+378627,Stimulus,presented,13
+379228,Keyboard,received,None,wait
+379244,Stimulus,presented,19
+380462,Stimulus,presented,23
+380977,Stimulus,presented,15
+381549,Keyboard,received,32,wait
+381561,Stimulus,presented,19
+382779,Stimulus,presented,24
+383294,Stimulus,presented,4
+383894,Keyboard,received,None,wait
+383911,Stimulus,presented,19
+385129,Stimulus,presented,23
+385645,Stimulus,presented,15
+386101,Keyboard,received,32,wait
+386111,Stimulus,presented,19
+387329,Stimulus,presented,24
+387845,Stimulus,presented,15
+388445,Keyboard,received,None,wait
+388462,Stimulus,presented,19
+389680,Stimulus,presented,23
+390195,Stimulus,presented,16
+390795,Keyboard,received,None,wait
+390811,Stimulus,presented,19
+392029,Stimulus,presented,23
+392545,Stimulus,presented,5
+393145,Keyboard,received,None,wait
+393162,Stimulus,presented,19
+394379,Stimulus,presented,23
+394895,Stimulus,presented,15
+395495,Keyboard,received,None,wait
+395512,Stimulus,presented,19
+396729,Stimulus,presented,23
+397245,Stimulus,presented,4
+397845,Keyboard,received,None,wait
+397862,Stimulus,presented,19
+399079,Stimulus,presented,23
+399595,Stimulus,presented,15
+400195,Keyboard,received,None,wait
+400212,Stimulus,presented,19
+401430,Stimulus,presented,23
+401945,Stimulus,presented,14
+402545,Keyboard,received,None,wait
+402561,Stimulus,presented,19
+403779,Stimulus,presented,23
+404295,Stimulus,presented,8
+404848,Keyboard,received,32,wait
+404862,Stimulus,presented,19
+406080,Stimulus,presented,23
+406595,Stimulus,presented,0
+407195,Keyboard,received,None,wait
+407211,Stimulus,presented,19
+408429,Stimulus,presented,23
+408946,Stimulus,presented,5
+409546,Keyboard,received,None,wait
+409562,Stimulus,presented,19
+410779,Stimulus,presented,23
+411295,Stimulus,presented,3
+411895,Keyboard,received,None,wait
+411912,Stimulus,presented,19
+413129,Stimulus,presented,23
+413646,Stimulus,presented,0
+414246,Keyboard,received,None,wait
+414262,Stimulus,presented,19
+415480,Stimulus,presented,23
+415996,Stimulus,presented,10
+416502,Keyboard,received,32,wait
+416512,Stimulus,presented,19
+417730,Stimulus,presented,23
+418246,Stimulus,presented,3
+418846,Keyboard,received,None,wait
+418863,Stimulus,presented,19
+420080,Stimulus,presented,23
+420596,Stimulus,presented,15
+421083,Keyboard,received,32,wait
+421096,Stimulus,presented,19
+422314,Stimulus,presented,24
+422830,Stimulus,presented,9
+423430,Keyboard,received,None,wait
+423446,Stimulus,presented,19
+424664,Stimulus,presented,24
+425179,Stimulus,presented,12
+425779,Keyboard,received,None,wait
+425796,Stimulus,presented,19
+427015,Stimulus,presented,23
+427529,Stimulus,presented,10
+428025,Keyboard,received,32,wait
+428029,Stimulus,presented,19
+429248,Stimulus,presented,23
+429763,Stimulus,presented,12
+430363,Keyboard,received,None,wait
+430379,Stimulus,presented,19
+431599,Stimulus,presented,23
+432113,Stimulus,presented,8
+432608,Keyboard,received,32,wait
+432613,Stimulus,presented,19
+433830,Stimulus,presented,23
+434346,Stimulus,presented,10
+434851,Keyboard,received,32,wait
+434864,Stimulus,presented,19
+436081,Stimulus,presented,23
+436596,Stimulus,presented,14
+437196,Keyboard,received,None,wait
+437214,Stimulus,presented,19
+438432,Stimulus,presented,23
+438947,Stimulus,presented,16
+439425,Keyboard,received,32,wait
+439429,Stimulus,presented,19
+440650,Stimulus,presented,24
+441163,Stimulus,presented,17
+441763,Keyboard,received,None,wait
+441781,Stimulus,presented,19
+442999,Stimulus,presented,23
+443513,Stimulus,presented,1
+444113,Keyboard,received,None,wait
+444130,Stimulus,presented,19
+445349,Stimulus,presented,23
+445864,Stimulus,presented,9
+446464,Keyboard,received,None,wait
+446480,Stimulus,presented,19
+447699,Stimulus,presented,24
+448214,Stimulus,presented,15
+448814,Keyboard,received,None,wait
+448832,Stimulus,presented,19
+450050,Stimulus,presented,23
+450564,Stimulus,presented,14
+451164,Keyboard,received,None,wait
+451180,Stimulus,presented,19
+452399,Stimulus,presented,23
+452914,Stimulus,presented,10
+453417,Keyboard,received,32,wait
+453430,Stimulus,presented,19
+454647,Stimulus,presented,23
+455164,Stimulus,presented,8
+455630,Keyboard,received,32,wait
+455647,Stimulus,presented,19
+456866,Stimulus,presented,23
+457380,Stimulus,presented,14
+457980,Keyboard,received,None,wait
+457998,Stimulus,presented,19
+459216,Stimulus,presented,23
+459731,Stimulus,presented,3
+460331,Keyboard,received,None,wait
+460347,Stimulus,presented,19
+461566,Stimulus,presented,23
+462081,Stimulus,presented,14
+462528,Keyboard,received,32,wait
+462531,Stimulus,presented,19
+463750,Stimulus,presented,24
+464265,Stimulus,presented,3
+464865,Keyboard,received,None,wait
+464881,Stimulus,presented,19
+466099,Stimulus,presented,23
+466614,Stimulus,presented,18
+467138,Keyboard,received,32,wait
+467147,Stimulus,presented,19
+468365,Stimulus,presented,23
+468882,Stimulus,presented,11
+469370,Keyboard,received,32,wait
+469381,Stimulus,presented,19
+470600,Stimulus,presented,23
+471115,Stimulus,presented,8
+471558,Keyboard,received,32,wait
+471565,Stimulus,presented,19
+472784,Stimulus,presented,23
+473299,Stimulus,presented,17
+473899,Keyboard,received,None,wait
+473916,Stimulus,presented,19
+475133,Stimulus,presented,23
+475648,Stimulus,presented,1
+476248,Keyboard,received,None,wait
+476265,Stimulus,presented,19
+477484,Stimulus,presented,23
+477998,Stimulus,presented,17
+478598,Keyboard,received,None,wait
+478615,Stimulus,presented,19
+479834,Stimulus,presented,23
+480348,Stimulus,presented,1
+480948,Keyboard,received,None,wait
+480965,Stimulus,presented,19
+482184,Stimulus,presented,23
+482699,Stimulus,presented,13
+483299,Keyboard,received,None,wait
+483315,Stimulus,presented,19
+484534,Stimulus,presented,23
+485049,Stimulus,presented,9
+485597,Keyboard,received,32,wait
+485615,Stimulus,presented,19
+486838,Stimulus,presented,23
+487348,Stimulus,presented,9
+487819,Keyboard,received,32,wait
+487832,Stimulus,presented,19
+489049,Stimulus,presented,23
+489565,Stimulus,presented,14
+490166,Keyboard,received,None,wait
+490183,Stimulus,presented,19
+491401,Stimulus,presented,23
+491916,Stimulus,presented,10
+492395,Keyboard,received,32,wait
+492399,Stimulus,presented,19
+493618,Stimulus,presented,23
+494132,Stimulus,presented,13
+494732,Keyboard,received,None,wait
+494750,Stimulus,presented,19
+495968,Stimulus,presented,23
+496482,Stimulus,presented,17
+497082,Keyboard,received,None,wait
+497099,Stimulus,presented,19
+498318,Stimulus,presented,23
+498833,Stimulus,presented,11
+499310,Keyboard,received,32,wait
+499315,Stimulus,presented,19
+500535,Stimulus,presented,23
+501049,Stimulus,presented,4
+501650,Keyboard,received,None,wait
+501667,Stimulus,presented,19
+502885,Stimulus,presented,23
+503400,Stimulus,presented,11
+503825,Keyboard,received,32,wait
+503834,Stimulus,presented,19
+505051,Stimulus,presented,23
+505567,Stimulus,presented,18
+506088,Keyboard,received,32,wait
+506100,Stimulus,presented,19
+507317,Stimulus,presented,23
+507833,Stimulus,presented,1
+508433,Keyboard,received,None,wait
+508450,Stimulus,presented,19
+509668,Stimulus,presented,23
+510183,Stimulus,presented,9
+510555,Keyboard,received,32,wait
+510566,Stimulus,presented,19
+511785,Stimulus,presented,23
+512300,Stimulus,presented,17
+512900,Keyboard,received,None,wait
+512916,Stimulus,presented,19
+514135,Stimulus,presented,23
+514650,Stimulus,presented,10
+515188,Keyboard,received,32,wait
+515199,Stimulus,presented,19
+516421,Stimulus,presented,23
+516934,Stimulus,presented,10
+517404,Keyboard,received,32,wait
+517417,Stimulus,presented,19
+518636,Stimulus,presented,23
+519150,Stimulus,presented,7
+519588,Keyboard,received,32,wait
+519600,Stimulus,presented,19
+520821,Stimulus,presented,23
+521333,Stimulus,presented,16
+521933,Keyboard,received,None,wait
+521952,Stimulus,presented,19
+523168,Stimulus,presented,23
+523684,Stimulus,presented,11
+524174,Keyboard,received,32,wait
+524183,Stimulus,presented,19
+525403,Stimulus,presented,23
+525918,Stimulus,presented,4
+526518,Keyboard,received,None,wait
+526534,Stimulus,presented,19
+527752,Stimulus,presented,23
+528267,Stimulus,presented,10
+528849,Keyboard,received,32,wait
+528867,Stimulus,presented,19
+530085,Stimulus,presented,23
+530601,Stimulus,presented,9
+531035,Keyboard,received,32,wait
+531051,Stimulus,presented,19
+532269,Stimulus,presented,23
+532784,Stimulus,presented,14
+533168,Keyboard,received,32,wait
+533184,Stimulus,presented,19
+534408,Stimulus,presented,24
+534918,Stimulus,presented,3
+535518,Keyboard,received,None,wait
+535535,Stimulus,presented,19
+536753,Stimulus,presented,23
+537268,Stimulus,presented,10
+537793,Keyboard,received,32,wait
+537801,Stimulus,presented,19
+539019,Stimulus,presented,23
+539534,Stimulus,presented,3
+540134,Keyboard,received,None,wait
+540150,Stimulus,presented,19
+541369,Stimulus,presented,23
+541885,Stimulus,presented,5
+542485,Keyboard,received,None,wait
+542501,Stimulus,presented,19
+543719,Stimulus,presented,23
+544235,Stimulus,presented,18
+544747,Keyboard,received,32,wait
+544750,Stimulus,presented,19
+545968,Stimulus,presented,23
+546485,Stimulus,presented,15
+546950,Keyboard,received,32,wait
+546967,Stimulus,presented,19
+548186,Stimulus,presented,24
+548702,Stimulus,presented,6
+549197,Keyboard,received,32,wait
+549201,Stimulus,presented,19
+550419,Stimulus,presented,23
+550935,Stimulus,presented,17
+551535,Keyboard,received,None,wait
+551553,Stimulus,presented,19
+552769,Stimulus,presented,23
+553285,Stimulus,presented,7
+553859,Keyboard,received,32,wait
+553868,Stimulus,presented,19
+555086,Stimulus,presented,23
+555602,Stimulus,presented,8
+556125,Keyboard,received,32,wait
+556135,Stimulus,presented,19
+557353,Stimulus,presented,23
+557869,Stimulus,presented,15
+558261,Keyboard,received,32,wait
+558268,Stimulus,presented,19
+559487,Stimulus,presented,24
+560002,Stimulus,presented,3
+560602,Keyboard,received,None,wait
+560619,Stimulus,presented,19
+561836,Stimulus,presented,23
+562352,Stimulus,presented,11
+562427,Experiment,paused
+562451,Stimulus,presented,25
+649841,Keyboard,received,y,wait_char
+649841,Experiment,ended
+649870,Stimulus,presented,25

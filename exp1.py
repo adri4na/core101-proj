@@ -45,19 +45,19 @@ def add_trials(stim_list, condition_name, reps, duration_ms):
             block.add_trial(trial)
 
 # 24 Target trials (square.png x 24)
-reps = 24
+
 duration_ms=600
 
-add_trials([square], "target", reps=reps, duration_ms=duration_ms)
+add_trials([square], "target", reps=24, duration_ms=duration_ms)
 
 # 24 Potential trials (matches: 6 images x 4 reps)
-add_trials(matches, "potential", reps=reps, duration_ms=duration_ms)
+add_trials(matches, "potential", reps=4, duration_ms=duration_ms)
 
 # 24 No-potential trials (mismatches: 6 images x 4 reps)
-add_trials(mismatches, "no_potential", reps=reps, duration_ms=duration_ms)
+add_trials(mismatches, "no_potential", reps=4, duration_ms=duration_ms)
 
 # 12 Bottom-only trials (bottoms: 6 images x 2 reps)
-add_trials(bottoms, "bottom_only", reps=reps, duration_ms=duration_ms)
+add_trials(bottoms, "bottom_only", reps=2, duration_ms=duration_ms)
 
 # Randomize all 84 trials
 block.shuffle_trials()

@@ -1,6 +1,0 @@
-subject_id,trial_num,condition,stim_id,key_pressed,rt_ms,correct
-3,1,bottom_only,bottom_only_3,,,True
-3,2,bottom_only,bottom_only_6,,,True
-3,3,no_potential,no_potential_1,32,581,False
-3,4,no_potential,no_potential_1,,,True
-3,5,potential,potential_4,,,False

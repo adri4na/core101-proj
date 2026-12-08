@@ -1,0 +1,588 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Tue Dec 08 2026 18:30:58
+#sha1: 495196
+#modules: 
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+5608,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_1.png
+5612,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_1.png
+5614,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_2.png
+5616,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_2.png
+5618,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_3.png
+5620,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_3.png
+5622,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_4.png
+5623,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_4.png
+5625,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_5.png
+5626,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_5.png
+5628,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_6.png
+5629,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/bottom_6.png
+5631,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_1.png
+5633,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_1.png
+5637,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_2.png
+5639,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_2.png
+5641,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_3.png
+5643,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_3.png
+5645,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_4.png
+5646,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_4.png
+5648,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_5.png
+5649,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_5.png
+5651,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_6.png
+5652,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/match_6.png
+5654,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_1.png
+5655,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_1.png
+5656,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_2.png
+5657,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_2.png
+5659,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_3.png
+5660,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_3.png
+5662,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_4.png
+5663,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_4.png
+5667,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_5.png
+5668,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_5.png
+5670,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_6.png
+5671,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/mismatch_6.png
+5673,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/square.png
+5674,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/Images/square.png
+10508,design,log,
+#design: #exp: Tetris Visual Task
+#design: block_cnt,block_id,trial_cnt,trial_id,condition,duration,stim_id
+#design: 0,0,0,429,bottom_only,600,bottom_only_5
+#design: 0,0,1,12,target,600,target_1
+#design: 0,0,2,273,no_potential,600,no_potential_5
+#design: 0,0,3,124,potential,600,potential_5
+#design: 0,0,4,28,potential,600,potential_1
+#design: 0,0,5,10,target,600,target_1
+#design: 0,0,6,55,potential,600,potential_2
+#design: 0,0,7,115,potential,600,potential_4
+#design: 0,0,8,33,potential,600,potential_1
+#design: 0,0,9,49,potential,600,potential_2
+#design: 0,0,10,77,potential,600,potential_3
+#design: 0,0,11,196,no_potential,600,no_potential_2
+#design: 0,0,12,84,potential,600,potential_3
+#design: 0,0,13,217,no_potential,600,no_potential_3
+#design: 0,0,14,332,bottom_only,600,bottom_only_1
+#design: 0,0,15,201,no_potential,600,no_potential_2
+#design: 0,0,16,18,target,600,target_1
+#design: 0,0,17,29,potential,600,potential_1
+#design: 0,0,18,415,bottom_only,600,bottom_only_5
+#design: 0,0,19,442,bottom_only,600,bottom_only_6
+#design: 0,0,20,416,bottom_only,600,bottom_only_5
+#design: 0,0,21,251,no_potential,600,no_potential_4
+#design: 0,0,22,271,no_potential,600,no_potential_5
+#design: 0,0,23,207,no_potential,600,no_potential_2
+#design: 0,0,24,57,potential,600,potential_2
+#design: 0,0,25,374,bottom_only,600,bottom_only_3
+#design: 0,0,26,274,no_potential,600,no_potential_5
+#design: 0,0,27,426,bottom_only,600,bottom_only_5
+#design: 0,0,28,424,bottom_only,600,bottom_only_5
+#design: 0,0,29,418,bottom_only,600,bottom_only_5
+#design: 0,0,30,349,bottom_only,600,bottom_only_2
+#design: 0,0,31,377,bottom_only,600,bottom_only_3
+#design: 0,0,32,305,no_potential,600,no_potential_6
+#design: 0,0,33,79,potential,600,potential_3
+#design: 0,0,34,448,bottom_only,600,bottom_only_6
+#design: 0,0,35,139,potential,600,potential_5
+#design: 0,0,36,133,potential,600,potential_5
+#design: 0,0,37,250,no_potential,600,no_potential_4
+#design: 0,0,38,74,potential,600,potential_3
+#design: 0,0,39,307,no_potential,600,no_potential_6
+#design: 0,0,40,408,bottom_only,600,bottom_only_5
+#design: 0,0,41,261,no_potential,600,no_potential_4
+#design: 0,0,42,59,potential,600,potential_2
+#design: 0,0,43,24,potential,600,potential_1
+#design: 0,0,44,39,potential,600,potential_1
+#design: 0,0,45,322,bottom_only,600,bottom_only_1
+#design: 0,0,46,30,potential,600,potential_1
+#design: 0,0,47,159,potential,600,potential_6
+#design: 0,0,48,331,bottom_only,600,bottom_only_1
+#design: 0,0,49,394,bottom_only,600,bottom_only_4
+#design: 0,0,50,256,no_potential,600,no_potential_4
+#design: 0,0,51,397,bottom_only,600,bottom_only_4
+#design: 0,0,52,344,bottom_only,600,bottom_only_2
+#design: 0,0,53,3,target,600,target_1
+#design: 0,0,54,223,no_potential,600,no_potential_3
+#design: 0,0,55,179,no_potential,600,no_potential_1
+#design: 0,0,56,329,bottom_only,600,bottom_only_1
+#design: 0,0,57,216,no_potential,600,no_potential_3
+#design: 0,0,58,21,target,600,target_1
+#design: 0,0,59,400,bottom_only,600,bottom_only_4
+#design: 0,0,60,328,bottom_only,600,bottom_only_1
+#design: 0,0,61,119,potential,600,potential_4
+#design: 0,0,62,407,bottom_only,600,bottom_only_4
+#design: 0,0,63,95,potential,600,potential_3
+#design: 0,0,64,17,target,600,target_1
+#design: 0,0,65,198,no_potential,600,no_potential_2
+#design: 0,0,66,184,no_potential,600,no_potential_1
+#design: 0,0,67,364,bottom_only,600,bottom_only_3
+#design: 0,0,68,299,no_potential,600,no_potential_6
+#design: 0,0,69,412,bottom_only,600,bottom_only_5
+#design: 0,0,70,314,bottom_only,600,bottom_only_1
+#design: 0,0,71,172,no_potential,600,no_potential_1
+#design: 0,0,72,372,bottom_only,600,bottom_only_3
+#design: 0,0,73,339,bottom_only,600,bottom_only_2
+#design: 0,0,74,425,bottom_only,600,bottom_only_5
+#design: 0,0,75,165,potential,600,potential_6
+#design: 0,0,76,205,no_potential,600,no_potential_2
+#design: 0,0,77,360,bottom_only,600,bottom_only_3
+#design: 0,0,78,197,no_potential,600,no_potential_2
+#design: 0,0,79,376,bottom_only,600,bottom_only_3
+#design: 0,0,80,16,target,600,target_1
+#design: 0,0,81,166,potential,600,potential_6
+#design: 0,0,82,176,no_potential,600,no_potential_1
+#design: 0,0,83,229,no_potential,600,no_potential_3
+#design: 0,0,84,193,no_potential,600,no_potential_2
+#design: 0,0,85,420,bottom_only,600,bottom_only_5
+#design: 0,0,86,303,no_potential,600,no_potential_6
+#design: 0,0,87,265,no_potential,600,no_potential_5
+#design: 0,0,88,410,bottom_only,600,bottom_only_5
+#design: 0,0,89,131,potential,600,potential_5
+#design: 0,0,90,60,potential,600,potential_2
+#design: 0,0,91,357,bottom_only,600,bottom_only_2
+#design: 0,0,92,14,target,600,target_1
+#design: 0,0,93,387,bottom_only,600,bottom_only_4
+#design: 0,0,94,302,no_potential,600,no_potential_6
+#design: 0,0,95,413,bottom_only,600,bottom_only_5
+#design: 0,0,96,31,potential,600,potential_1
+#design: 0,0,97,417,bottom_only,600,bottom_only_5
+#design: 0,0,98,102,potential,600,potential_4
+#design: 0,0,99,108,potential,600,potential_4
+#design: 0,0,100,362,bottom_only,600,bottom_only_3
+#design: 0,0,101,392,bottom_only,600,bottom_only_4
+#design: 0,0,102,4,target,600,target_1
+#design: 0,0,103,83,potential,600,potential_3
+#design: 0,0,104,353,bottom_only,600,bottom_only_2
+#design: 0,0,105,130,potential,600,potential_5
+#design: 0,0,106,22,target,600,target_1
+#design: 0,0,107,52,potential,600,potential_2
+#design: 0,0,108,292,no_potential,600,no_potential_6
+#design: 0,0,109,218,no_potential,600,no_potential_3
+#design: 0,0,110,0,target,600,target_1
+#design: 0,0,111,106,potential,600,potential_4
+#design: 0,0,112,330,bottom_only,600,bottom_only_1
+#design: 0,0,113,440,bottom_only,600,bottom_only_6
+#design: 0,0,114,146,potential,600,potential_6
+#design: 0,0,115,1,target,600,target_1
+#design: 0,0,116,434,bottom_only,600,bottom_only_6
+#design: 0,0,117,152,potential,600,potential_6
+#design: 0,0,118,20,target,600,target_1
+#design: 0,0,119,210,no_potential,600,no_potential_2
+#design: 0,0,120,129,potential,600,potential_5
+#design: 0,0,121,66,potential,600,potential_2
+#design: 0,0,122,46,potential,600,potential_1
+#design: 0,0,123,114,potential,600,potential_4
+#design: 0,0,124,213,no_potential,600,no_potential_2
+#design: 0,0,125,318,bottom_only,600,bottom_only_1
+#design: 0,0,126,93,potential,600,potential_3
+#design: 0,0,127,103,potential,600,potential_4
+#design: 0,0,128,112,potential,600,potential_4
+#design: 0,0,129,163,potential,600,potential_6
+#design: 0,0,130,122,potential,600,potential_5
+#design: 0,0,131,194,no_potential,600,no_potential_2
+#design: 0,0,132,259,no_potential,600,no_potential_4
+#design: 0,0,133,366,bottom_only,600,bottom_only_3
+#design: 0,0,134,48,potential,600,potential_2
+#design: 0,0,135,127,potential,600,potential_5
+#design: 0,0,136,236,no_potential,600,no_potential_3
+#design: 0,0,137,25,potential,600,potential_1
+#design: 0,0,138,132,potential,600,potential_5
+#design: 0,0,139,278,no_potential,600,no_potential_5
+#design: 0,0,140,247,no_potential,600,no_potential_4
+#design: 0,0,141,47,potential,600,potential_1
+#design: 0,0,142,167,potential,600,potential_6
+#design: 0,0,143,248,no_potential,600,no_potential_4
+#design: 0,0,144,37,potential,600,potential_1
+#design: 0,0,145,121,potential,600,potential_5
+#design: 0,0,146,186,no_potential,600,no_potential_1
+#design: 0,0,147,110,potential,600,potential_4
+#design: 0,0,148,310,no_potential,600,no_potential_6
+#design: 0,0,149,389,bottom_only,600,bottom_only_4
+#design: 0,0,150,226,no_potential,600,no_potential_3
+#design: 0,0,151,445,bottom_only,600,bottom_only_6
+#design: 0,0,152,90,potential,600,potential_3
+#design: 0,0,153,419,bottom_only,600,bottom_only_5
+#design: 0,0,154,287,no_potential,600,no_potential_5
+#design: 0,0,155,42,potential,600,potential_1
+#design: 0,0,156,2,target,600,target_1
+#design: 0,0,157,444,bottom_only,600,bottom_only_6
+#design: 0,0,158,411,bottom_only,600,bottom_only_5
+#design: 0,0,159,262,no_potential,600,no_potential_4
+#design: 0,0,160,162,potential,600,potential_6
+#design: 0,0,161,385,bottom_only,600,bottom_only_4
+#design: 0,0,162,44,potential,600,potential_1
+#design: 0,0,163,284,no_potential,600,no_potential_5
+#design: 0,0,164,371,bottom_only,600,bottom_only_3
+#design: 0,0,165,308,no_potential,600,no_potential_6
+#design: 0,0,166,403,bottom_only,600,bottom_only_4
+#design: 0,0,167,295,no_potential,600,no_potential_6
+#design: 0,0,168,105,potential,600,potential_4
+#design: 0,0,169,78,potential,600,potential_3
+#design: 0,0,170,297,no_potential,600,no_potential_6
+#design: 0,0,171,231,no_potential,600,no_potential_3
+#design: 0,0,172,375,bottom_only,600,bottom_only_3
+#design: 0,0,173,161,potential,600,potential_6
+#design: 0,0,174,404,bottom_only,600,bottom_only_4
+#design: 0,0,175,128,potential,600,potential_5
+#design: 0,0,176,144,potential,600,potential_6
+#design: 0,0,177,352,bottom_only,600,bottom_only_2
+#design: 0,0,178,272,no_potential,600,no_potential_5
+#design: 0,0,179,89,potential,600,potential_3
+#design: 0,0,180,27,potential,600,potential_1
+#design: 0,0,181,340,bottom_only,600,bottom_only_2
+#design: 0,0,182,243,no_potential,600,no_potential_4
+#design: 0,0,183,160,potential,600,potential_6
+#design: 0,0,184,437,bottom_only,600,bottom_only_6
+#design: 0,0,185,63,potential,600,potential_2
+#design: 0,0,186,401,bottom_only,600,bottom_only_4
+#design: 0,0,187,240,no_potential,600,no_potential_4
+#design: 0,0,188,300,no_potential,600,no_potential_6
+#design: 0,0,189,38,potential,600,potential_1
+#design: 0,0,190,433,bottom_only,600,bottom_only_6
+#design: 0,0,191,97,potential,600,potential_4
+#design: 0,0,192,58,potential,600,potential_2
+#design: 0,0,193,230,no_potential,600,no_potential_3
+#design: 0,0,194,238,no_potential,600,no_potential_3
+#design: 0,0,195,6,target,600,target_1
+#design: 0,0,196,222,no_potential,600,no_potential_3
+#design: 0,0,197,212,no_potential,600,no_potential_2
+#design: 0,0,198,135,potential,600,potential_5
+#design: 0,0,199,200,no_potential,600,no_potential_2
+#design: 0,0,200,336,bottom_only,600,bottom_only_2
+#design: 0,0,201,180,no_potential,600,no_potential_1
+#design: 0,0,202,43,potential,600,potential_1
+#design: 0,0,203,255,no_potential,600,no_potential_4
+#design: 0,0,204,270,no_potential,600,no_potential_5
+#design: 0,0,205,191,no_potential,600,no_potential_1
+#design: 0,0,206,148,potential,600,potential_6
+#design: 0,0,207,293,no_potential,600,no_potential_6
+#design: 0,0,208,117,potential,600,potential_4
+#design: 0,0,209,64,potential,600,potential_2
+#design: 0,0,210,245,no_potential,600,no_potential_4
+#design: 0,0,211,438,bottom_only,600,bottom_only_6
+#design: 0,0,212,220,no_potential,600,no_potential_3
+#design: 0,0,213,151,potential,600,potential_6
+#design: 0,0,214,5,target,600,target_1
+#design: 0,0,215,145,potential,600,potential_6
+#design: 0,0,216,7,target,600,target_1
+#design: 0,0,217,73,potential,600,potential_3
+#design: 0,0,218,252,no_potential,600,no_potential_4
+#design: 0,0,219,96,potential,600,potential_4
+#design: 0,0,220,267,no_potential,600,no_potential_5
+#design: 0,0,221,337,bottom_only,600,bottom_only_2
+#design: 0,0,222,283,no_potential,600,no_potential_5
+#design: 0,0,223,246,no_potential,600,no_potential_4
+#design: 0,0,224,386,bottom_only,600,bottom_only_4
+#design: 0,0,225,431,bottom_only,600,bottom_only_5
+#design: 0,0,226,317,bottom_only,600,bottom_only_1
+#design: 0,0,227,406,bottom_only,600,bottom_only_4
+#design: 0,0,228,51,potential,600,potential_2
+#design: 0,0,229,384,bottom_only,600,bottom_only_4
+#design: 0,0,230,324,bottom_only,600,bottom_only_1
+#design: 0,0,231,422,bottom_only,600,bottom_only_5
+#design: 0,0,232,134,potential,600,potential_5
+#design: 0,0,233,9,target,600,target_1
+#design: 0,0,234,125,potential,600,potential_5
+#design: 0,0,235,104,potential,600,potential_4
+#design: 0,0,236,164,potential,600,potential_6
+#design: 0,0,237,421,bottom_only,600,bottom_only_5
+#design: 0,0,238,116,potential,600,potential_4
+#design: 0,0,239,451,bottom_only,600,bottom_only_6
+#design: 0,0,240,269,no_potential,600,no_potential_5
+#design: 0,0,241,455,bottom_only,600,bottom_only_6
+#design: 0,0,242,452,bottom_only,600,bottom_only_6
+#design: 0,0,243,338,bottom_only,600,bottom_only_2
+#design: 0,0,244,123,potential,600,potential_5
+#design: 0,0,245,436,bottom_only,600,bottom_only_6
+#design: 0,0,246,204,no_potential,600,no_potential_2
+#design: 0,0,247,156,potential,600,potential_6
+#design: 0,0,248,346,bottom_only,600,bottom_only_2
+#design: 0,0,249,370,bottom_only,600,bottom_only_3
+#design: 0,0,250,359,bottom_only,600,bottom_only_2
+#design: 0,0,251,68,potential,600,potential_2
+#design: 0,0,252,268,no_potential,600,no_potential_5
+#design: 0,0,253,430,bottom_only,600,bottom_only_5
+#design: 0,0,254,150,potential,600,potential_6
+#design: 0,0,255,281,no_potential,600,no_potential_5
+#design: 0,0,256,214,no_potential,600,no_potential_2
+#design: 0,0,257,402,bottom_only,600,bottom_only_4
+#design: 0,0,258,11,target,600,target_1
+#design: 0,0,259,399,bottom_only,600,bottom_only_4
+#design: 0,0,260,141,potential,600,potential_5
+#design: 0,0,261,373,bottom_only,600,bottom_only_3
+#design: 0,0,262,289,no_potential,600,no_potential_6
+#design: 0,0,263,276,no_potential,600,no_potential_5
+#design: 0,0,264,441,bottom_only,600,bottom_only_6
+#design: 0,0,265,266,no_potential,600,no_potential_5
+#design: 0,0,266,242,no_potential,600,no_potential_4
+#design: 0,0,267,174,no_potential,600,no_potential_1
+#design: 0,0,268,177,no_potential,600,no_potential_1
+#design: 0,0,269,170,no_potential,600,no_potential_1
+#design: 0,0,270,343,bottom_only,600,bottom_only_2
+#design: 0,0,271,86,potential,600,potential_3
+#design: 0,0,272,446,bottom_only,600,bottom_only_6
+#design: 0,0,273,35,potential,600,potential_1
+#design: 0,0,274,320,bottom_only,600,bottom_only_1
+#design: 0,0,275,34,potential,600,potential_1
+#design: 0,0,276,435,bottom_only,600,bottom_only_6
+#design: 0,0,277,113,potential,600,potential_4
+#design: 0,0,278,65,potential,600,potential_2
+#design: 0,0,279,381,bottom_only,600,bottom_only_3
+#design: 0,0,280,275,no_potential,600,no_potential_5
+#design: 0,0,281,237,no_potential,600,no_potential_3
+#design: 0,0,282,221,no_potential,600,no_potential_3
+#design: 0,0,283,378,bottom_only,600,bottom_only_3
+#design: 0,0,284,393,bottom_only,600,bottom_only_4
+#design: 0,0,285,313,bottom_only,600,bottom_only_1
+#design: 0,0,286,348,bottom_only,600,bottom_only_2
+#design: 0,0,287,321,bottom_only,600,bottom_only_1
+#design: 0,0,288,365,bottom_only,600,bottom_only_3
+#design: 0,0,289,153,potential,600,potential_6
+#design: 0,0,290,199,no_potential,600,no_potential_2
+#design: 0,0,291,355,bottom_only,600,bottom_only_2
+#design: 0,0,292,154,potential,600,potential_6
+#design: 0,0,293,316,bottom_only,600,bottom_only_1
+#design: 0,0,294,315,bottom_only,600,bottom_only_1
+#design: 0,0,295,69,potential,600,potential_2
+#design: 0,0,296,185,no_potential,600,no_potential_1
+#design: 0,0,297,309,no_potential,600,no_potential_6
+#design: 0,0,298,454,bottom_only,600,bottom_only_6
+#design: 0,0,299,356,bottom_only,600,bottom_only_2
+#design: 0,0,300,140,potential,600,potential_5
+#design: 0,0,301,118,potential,600,potential_4
+#design: 0,0,302,75,potential,600,potential_3
+#design: 0,0,303,443,bottom_only,600,bottom_only_6
+#design: 0,0,304,109,potential,600,potential_4
+#design: 0,0,305,72,potential,600,potential_3
+#design: 0,0,306,306,no_potential,600,no_potential_6
+#design: 0,0,307,173,no_potential,600,no_potential_1
+#design: 0,0,308,225,no_potential,600,no_potential_3
+#design: 0,0,309,155,potential,600,potential_6
+#design: 0,0,310,264,no_potential,600,no_potential_5
+#design: 0,0,311,350,bottom_only,600,bottom_only_2
+#design: 0,0,312,101,potential,600,potential_4
+#design: 0,0,313,126,potential,600,potential_5
+#design: 0,0,314,288,no_potential,600,no_potential_6
+#design: 0,0,315,391,bottom_only,600,bottom_only_4
+#design: 0,0,316,178,no_potential,600,no_potential_1
+#design: 0,0,317,147,potential,600,potential_6
+#design: 0,0,318,23,target,600,target_1
+#design: 0,0,319,85,potential,600,potential_3
+#design: 0,0,320,304,no_potential,600,no_potential_6
+#design: 0,0,321,32,potential,600,potential_1
+#design: 0,0,322,239,no_potential,600,no_potential_3
+#design: 0,0,323,333,bottom_only,600,bottom_only_1
+#design: 0,0,324,228,no_potential,600,no_potential_3
+#design: 0,0,325,327,bottom_only,600,bottom_only_1
+#design: 0,0,326,40,potential,600,potential_1
+#design: 0,0,327,382,bottom_only,600,bottom_only_3
+#design: 0,0,328,341,bottom_only,600,bottom_only_2
+#design: 0,0,329,368,bottom_only,600,bottom_only_3
+#design: 0,0,330,158,potential,600,potential_6
+#design: 0,0,331,142,potential,600,potential_5
+#design: 0,0,332,367,bottom_only,600,bottom_only_3
+#design: 0,0,333,15,target,600,target_1
+#design: 0,0,334,70,potential,600,potential_2
+#design: 0,0,335,345,bottom_only,600,bottom_only_2
+#design: 0,0,336,8,target,600,target_1
+#design: 0,0,337,298,no_potential,600,no_potential_6
+#design: 0,0,338,92,potential,600,potential_3
+#design: 0,0,339,53,potential,600,potential_2
+#design: 0,0,340,301,no_potential,600,no_potential_6
+#design: 0,0,341,358,bottom_only,600,bottom_only_2
+#design: 0,0,342,398,bottom_only,600,bottom_only_4
+#design: 0,0,343,311,no_potential,600,no_potential_6
+#design: 0,0,344,383,bottom_only,600,bottom_only_3
+#design: 0,0,345,67,potential,600,potential_2
+#design: 0,0,346,136,potential,600,potential_5
+#design: 0,0,347,319,bottom_only,600,bottom_only_1
+#design: 0,0,348,280,no_potential,600,no_potential_5
+#design: 0,0,349,219,no_potential,600,no_potential_3
+#design: 0,0,350,449,bottom_only,600,bottom_only_6
+#design: 0,0,351,232,no_potential,600,no_potential_3
+#design: 0,0,352,234,no_potential,600,no_potential_3
+#design: 0,0,353,323,bottom_only,600,bottom_only_1
+#design: 0,0,354,224,no_potential,600,no_potential_3
+#design: 0,0,355,285,no_potential,600,no_potential_5
+#design: 0,0,356,325,bottom_only,600,bottom_only_1
+#design: 0,0,357,260,no_potential,600,no_potential_4
+#design: 0,0,358,351,bottom_only,600,bottom_only_2
+#design: 0,0,359,363,bottom_only,600,bottom_only_3
+#design: 0,0,360,414,bottom_only,600,bottom_only_5
+#design: 0,0,361,149,potential,600,potential_6
+#design: 0,0,362,326,bottom_only,600,bottom_only_1
+#design: 0,0,363,209,no_potential,600,no_potential_2
+#design: 0,0,364,294,no_potential,600,no_potential_6
+#design: 0,0,365,258,no_potential,600,no_potential_4
+#design: 0,0,366,335,bottom_only,600,bottom_only_1
+#design: 0,0,367,50,potential,600,potential_2
+#design: 0,0,368,61,potential,600,potential_2
+#design: 0,0,369,409,bottom_only,600,bottom_only_5
+#design: 0,0,370,143,potential,600,potential_5
+#design: 0,0,371,98,potential,600,potential_4
+#design: 0,0,372,334,bottom_only,600,bottom_only_1
+#design: 0,0,373,241,no_potential,600,no_potential_4
+#design: 0,0,374,395,bottom_only,600,bottom_only_4
+#design: 0,0,375,62,potential,600,potential_2
+#design: 0,0,376,227,no_potential,600,no_potential_3
+#design: 0,0,377,100,potential,600,potential_4
+#design: 0,0,378,169,no_potential,600,no_potential_1
+#design: 0,0,379,282,no_potential,600,no_potential_5
+#design: 0,0,380,99,potential,600,potential_4
+#design: 0,0,381,263,no_potential,600,no_potential_4
+#design: 0,0,382,390,bottom_only,600,bottom_only_4
+#design: 0,0,383,19,target,600,target_1
+#design: 0,0,384,453,bottom_only,600,bottom_only_6
+#design: 0,0,385,257,no_potential,600,no_potential_4
+#design: 0,0,386,290,no_potential,600,no_potential_6
+#design: 0,0,387,215,no_potential,600,no_potential_2
+#design: 0,0,388,54,potential,600,potential_2
+#design: 0,0,389,291,no_potential,600,no_potential_6
+#design: 0,0,390,428,bottom_only,600,bottom_only_5
+#design: 0,0,391,56,potential,600,potential_2
+#design: 0,0,392,254,no_potential,600,no_potential_4
+#design: 0,0,393,277,no_potential,600,no_potential_5
+#design: 0,0,394,396,bottom_only,600,bottom_only_4
+#design: 0,0,395,41,potential,600,potential_1
+#design: 0,0,396,137,potential,600,potential_5
+#design: 0,0,397,405,bottom_only,600,bottom_only_4
+#design: 0,0,398,253,no_potential,600,no_potential_4
+#design: 0,0,399,279,no_potential,600,no_potential_5
+#design: 0,0,400,202,no_potential,600,no_potential_2
+#design: 0,0,401,206,no_potential,600,no_potential_2
+#design: 0,0,402,208,no_potential,600,no_potential_2
+#design: 0,0,403,76,potential,600,potential_3
+#design: 0,0,404,380,bottom_only,600,bottom_only_3
+#design: 0,0,405,88,potential,600,potential_3
+#design: 0,0,406,157,potential,600,potential_6
+#design: 0,0,407,347,bottom_only,600,bottom_only_2
+#design: 0,0,408,249,no_potential,600,no_potential_4
+#design: 0,0,409,120,potential,600,potential_5
+#design: 0,0,410,26,potential,600,potential_1
+#design: 0,0,411,188,no_potential,600,no_potential_1
+#design: 0,0,412,286,no_potential,600,no_potential_5
+#design: 0,0,413,235,no_potential,600,no_potential_3
+#design: 0,0,414,192,no_potential,600,no_potential_2
+#design: 0,0,415,423,bottom_only,600,bottom_only_5
+#design: 0,0,416,379,bottom_only,600,bottom_only_3
+#design: 0,0,417,182,no_potential,600,no_potential_1
+#design: 0,0,418,195,no_potential,600,no_potential_2
+#design: 0,0,419,439,bottom_only,600,bottom_only_6
+#design: 0,0,420,71,potential,600,potential_2
+#design: 0,0,421,45,potential,600,potential_1
+#design: 0,0,422,388,bottom_only,600,bottom_only_4
+#design: 0,0,423,111,potential,600,potential_4
+#design: 0,0,424,175,no_potential,600,no_potential_1
+#design: 0,0,425,190,no_potential,600,no_potential_1
+#design: 0,0,426,107,potential,600,potential_4
+#design: 0,0,427,91,potential,600,potential_3
+#design: 0,0,428,361,bottom_only,600,bottom_only_3
+#design: 0,0,429,342,bottom_only,600,bottom_only_2
+#design: 0,0,430,187,no_potential,600,no_potential_1
+#design: 0,0,431,171,no_potential,600,no_potential_1
+#design: 0,0,432,432,bottom_only,600,bottom_only_6
+#design: 0,0,433,189,no_potential,600,no_potential_1
+#design: 0,0,434,233,no_potential,600,no_potential_3
+#design: 0,0,435,369,bottom_only,600,bottom_only_3
+#design: 0,0,436,138,potential,600,potential_5
+#design: 0,0,437,244,no_potential,600,no_potential_4
+#design: 0,0,438,312,bottom_only,600,bottom_only_1
+#design: 0,0,439,87,potential,600,potential_3
+#design: 0,0,440,354,bottom_only,600,bottom_only_2
+#design: 0,0,441,203,no_potential,600,no_potential_2
+#design: 0,0,442,80,potential,600,potential_3
+#design: 0,0,443,183,no_potential,600,no_potential_1
+#design: 0,0,444,211,no_potential,600,no_potential_2
+#design: 0,0,445,82,potential,600,potential_3
+#design: 0,0,446,296,no_potential,600,no_potential_6
+#design: 0,0,447,447,bottom_only,600,bottom_only_6
+#design: 0,0,448,427,bottom_only,600,bottom_only_5
+#design: 0,0,449,168,no_potential,600,no_potential_1
+#design: 0,0,450,81,potential,600,potential_3
+#design: 0,0,451,181,no_potential,600,no_potential_1
+#design: 0,0,452,13,target,600,target_1
+#design: 0,0,453,36,potential,600,potential_1
+#design: 0,0,454,450,bottom_only,600,bottom_only_6
+#design: 0,0,455,94,potential,600,potential_3
+10512,design,logged,
+10512,Experiment,started
+10530,Stimulus,presented,20
+11250,Keyboard,received,32,wait
+11259,Stimulus,presented,21
+12037,Keyboard,received,32,wait
+12342,Stimulus,presented,4
+12942,Keyboard,received,None,wait
+12959,Stimulus,presented,19
+14176,Stimulus,presented,23
+14691,Stimulus,presented,18
+15291,Keyboard,received,None,wait
+15308,Stimulus,presented,19
+16526,Stimulus,presented,24
+17041,Stimulus,presented,16
+17579,Keyboard,received,32,wait
+17591,Stimulus,presented,19
+18809,Stimulus,presented,24
+19324,Stimulus,presented,10
+19924,Keyboard,received,None,wait
+19941,Stimulus,presented,19
+21162,Stimulus,presented,24
+21674,Stimulus,presented,6
+22225,Keyboard,received,32,wait
+22240,Stimulus,presented,19
+23462,Stimulus,presented,23
+23974,Stimulus,presented,18
+24574,Keyboard,received,None,wait
+24592,Stimulus,presented,19
+25809,Stimulus,presented,24
+26324,Stimulus,presented,7
+26815,Keyboard,received,32,wait
+26824,Stimulus,presented,19
+28042,Stimulus,presented,23
+28558,Stimulus,presented,9
+29020,Keyboard,received,32,wait
+29024,Stimulus,presented,19
+30243,Stimulus,presented,23
+30758,Stimulus,presented,6
+31107,Keyboard,received,32,wait
+31125,Stimulus,presented,19
+32345,Stimulus,presented,23
+32858,Stimulus,presented,7
+33266,Keyboard,received,32,wait
+33275,Stimulus,presented,19
+34494,Stimulus,presented,23
+35008,Stimulus,presented,8
+35384,Keyboard,received,32,wait
+35392,Stimulus,presented,19
+36611,Stimulus,presented,23
+37125,Stimulus,presented,13
+37417,Keyboard,received,32,wait
+37425,Stimulus,presented,19
+38647,Stimulus,presented,24
+39159,Stimulus,presented,8
+39559,Keyboard,received,32,wait
+39576,Stimulus,presented,19
+40794,Stimulus,presented,23
+41309,Stimulus,presented,14
+41710,Keyboard,received,32,wait
+41726,Stimulus,presented,19
+42944,Stimulus,presented,24
+43459,Stimulus,presented,0
+43803,Keyboard,received,32,wait
+43809,Stimulus,presented,19
+45028,Stimulus,presented,24
+45543,Stimulus,presented,13
+45957,Keyboard,received,32,wait
+45976,Stimulus,presented,19
+47194,Stimulus,presented,24
+47709,Stimulus,presented,18
+48309,Keyboard,received,None,wait
+48326,Stimulus,presented,19
+49547,Stimulus,presented,24
+50058,Stimulus,presented,6
+50658,Keyboard,received,None,wait
+50676,Stimulus,presented,19
+51895,Stimulus,presented,24
+52409,Stimulus,presented,4
+52948,Experiment,paused
+52975,Stimulus,presented,25
+134605,Keyboard,received,y,wait_char
+134605,Experiment,ended
+134647,Stimulus,presented,25
