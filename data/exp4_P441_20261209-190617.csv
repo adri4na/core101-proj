@@ -1,1 +1,0 @@
-experiment,participant_id,session_id,trial_index,trial_type,stimulus,response,correct,rt_ms,timestamp,dev_mode,simulated,timing_scale,is_target,outcome,feedback,prev_trial_type,target_shape,stim_shape,family,condition
