@@ -1,3 +1,0 @@
-experiment,participant_id,session_id,trial_index,trial_type,stimulus,response,correct,rt_ms,timestamp,dev_mode,simulated,timing_scale,prime_or_target,stim_shape,color,family,match_id,prev_shape,prev_color,condition,color_match
-exp6,317,20261206-231533,1,prime,sq_pot_O_blue,,0,,2026-12-06T23:15:38.164,0,0,1.0,prime,square,blue,O,2,,,,
-exp6,317,20261206-231533,2,potential,sq_target_yellow,,0,,2026-12-06T23:15:39.990,0,0,1.0,target,square,yellow,,0,square,blue,potential,0

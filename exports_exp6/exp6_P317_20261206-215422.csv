@@ -1,5 +1,0 @@
-experiment,participant_id,session_id,trial_index,trial_type,stimulus,response,correct,rt_ms,timestamp,dev_mode,simulated,timing_scale
-exp6,317,20261206-215422,1,blue,sq_target_blue,b,1,1664,2026-12-06T21:54:36.420,1,0,1.0
-exp6,317,20261206-215422,2,blue,sq_target_blue,b,1,1104,2026-12-06T21:54:38.225,1,0,1.0
-exp6,317,20261206-215422,3,blue,sq_target_blue,b,1,384,2026-12-06T21:54:40.034,1,0,1.0
-exp6,317,20261206-215422,4,blue,sq_target_blue,b,1,282,2026-12-06T21:54:41.844,1,0,1.0
