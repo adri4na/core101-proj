@@ -97,7 +97,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
         heading="Welcome to Tetris challenge",
         text=(
             "You will see a series of images presenting tertris blocks, with bottom blocks only, bottom blocks with matching blocks or no match blocks.\n\n"
-            "You will determine which images present matching blocks.\n\n"
+            "You will determine which images present target block.\n\n"
             "Press SPACEBAR to continue"
         ),
         heading_size=56,
@@ -109,8 +109,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
         heading="How to Play",
         text=(
             "The task is organized into several short blocks.\n\n"
-            "• MATCH (the piece fits cleanly into the gap): Press SPACEBAR as quickly as you can.\n"
-            "• MISMATCH (the piece does NOT fit): Do NOTHING and wait for the next trial.\n\n"
+            "Press SPACEBAR as QUICKLY as you can only when full tetris square is shown. \n\n"
             "When you are ready to begin, press SPACEBAR."
         ),
         heading_size=56,

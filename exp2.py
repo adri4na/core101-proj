@@ -1,4 +1,4 @@
-from exp_base import run_experiment
+from config import run_experiment
 
 if __name__ == "__main__":
     run_experiment(

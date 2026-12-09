@@ -1,0 +1,8 @@
+subject_id,rotation_deg,trial_num,condition,stim_id,key_pressed,rt_ms,correct
+9,0,1,target,target_1,,,False
+9,0,2,target,target_1,32,345,True
+9,0,3,no_potential,no_potential_3,,,True
+9,0,4,bottom_only,bottom_only_1,,,True
+9,0,5,target,target_1,32,381,True
+9,0,6,target,target_1,,,False
+9,0,7,bottom_only,bottom_only_4,,,True
