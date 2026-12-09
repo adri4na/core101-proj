@@ -13,8 +13,9 @@ import os
 
 EXP_NAME = "Tetris Completion 3D Shift"
 
-STIMULI_DIR = "/Users/arun/Desktop/cogsup/M1S1/ExpApproach/tetris/exp3a/stimulus"
-OUTPUT_DIR = "/Users/arun/Desktop/cogsup/M1S1/ExpApproach/tetris/exp3a"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STIMULI_DIR = os.path.join(BASE_DIR, "stimulus")
+OUTPUT_DIR = BASE_DIR
 
 N_TRIALS_PER_TYPE = 6
 TARGET_REPEATS = 2
@@ -163,27 +164,18 @@ def show_instructions():
 
     welcome_screen = stimuli.TextScreen(
         heading="Welcome to Tetris Challenge",
-        text = """
+        text="""You will see different 3D block arrangements.
 
-    You will see different 3D block arrangements.
+Your task is to detect the completed square.
+Press SPACEBAR whenever you see the exact target shape.
+Do NOT press the spacebar for other shapes.
 
-    Your task is to detect the completed square.
+The images will appear briefly.
+Please respond as quickly and accurately as possible.
 
-    Press SPACEBAR whenever you see the exact
-    target shape shown below.
-
-    Do NOT press the spacebar for other shapes.
-
-    The images will appear briefly.
-
-    Please respond as quickly and accurately as possible.
-
-    
-
-    Press SPACEBAR to begin.
-    """,
-    heading_size=56,
-        text_size=36)
+Press SPACEBAR to begin.""",
+        heading_size=40,
+        text_size=26)
 
     welcome_screen.present()
 
