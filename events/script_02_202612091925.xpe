@@ -1,0 +1,136 @@
+#Expyriment 0.10.0 (Python 3.9.6), .xpe-file, coding: UTF-8
+#date: Wed Dec 09 2026 19:25:43
+#sha1: 498971
+#modules: 
+#display: size=(1512, 982), window_mode=False, open_gl=2
+#os: uname_result(system='Darwin', node='MacBook-Pro.local', release='25.5.0', version='Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+12018,design,log,
+#design: #exp: Tetris Completion 3D Shift
+#design: block_cnt,block_id,trial_cnt,trial_id
+12018,design,logged,
+12018,Experiment,started
+12018,stdout,received,'Total trials: 84'
+12019,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_4.png
+12020,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_4.png
+12022,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_3.png
+12023,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_3.png
+12024,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_4.png
+12025,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_4.png
+12026,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_4.png
+12027,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_4.png
+12028,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_6.png
+12028,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_6.png
+12029,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_5.png
+12030,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_5.png
+12031,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_6.png
+12032,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_6.png
+12033,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_5.png
+12034,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_5.png
+12034,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_2.png
+12035,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_2.png
+12036,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_5.png
+12037,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_5.png
+12038,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_2.png
+12039,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_2.png
+12040,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/square.png
+12041,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/square.png
+12042,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_2.png
+12042,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_2.png
+12043,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_3.png
+12044,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_3.png
+12045,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_1.png
+12046,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/match_1.png
+12047,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_6.png
+12047,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_6.png
+12049,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_1.png
+12049,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/bottom_1.png
+12050,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_1.png
+12051,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_1.png
+12052,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_3.png
+12053,Picture,loaded,/Users/prati/Documents/exp app/core101-proj/stimulus/mismatch_3.png
+12062,Stimulus,presented,22
+15692,Keyboard,received,32,wait
+15692,stdout,received,'Trial 1/84: mismatch'
+15699,Stimulus,presented,18
+16305,Stimulus,presented,23
+17505,stdout,received,'Trial 2/84: target'
+17506,Stimulus,presented,14
+18111,Stimulus,presented,24
+19311,stdout,received,'Trial 3/84: match_filler'
+19312,Stimulus,presented,8
+19312,Keyboard,received,32,check
+19318,Stimulus,presented,25
+20518,stdout,received,'Trial 4/84: match_filler'
+20519,Stimulus,presented,3
+21125,Stimulus,presented,26
+22325,stdout,received,'Trial 5/84: mismatch'
+22326,Stimulus,presented,11
+22932,Stimulus,presented,27
+24132,stdout,received,'Trial 6/84: target'
+24133,Stimulus,presented,14
+24740,Stimulus,presented,28
+25940,stdout,received,'Trial 7/84: match_filler'
+25942,Stimulus,presented,3
+26458,Keyboard,received,32,check
+26463,Stimulus,presented,29
+27664,stdout,received,'Trial 8/84: nontarget_filler'
+27665,Stimulus,presented,7
+28271,Stimulus,presented,30
+29471,stdout,received,'Trial 9/84: mismatch_filler'
+29473,Stimulus,presented,21
+29989,Keyboard,received,32,check
+29995,Stimulus,presented,31
+31195,stdout,received,'Trial 10/84: match'
+31196,Stimulus,presented,3
+31759,Keyboard,received,32,check
+31765,Stimulus,presented,32
+32965,stdout,received,'Trial 11/84: target'
+32967,Stimulus,presented,14
+33574,Stimulus,presented,33
+34774,stdout,received,'Trial 12/84: mismatch_filler'
+34776,Stimulus,presented,12
+35382,Stimulus,presented,34
+36582,stdout,received,'Trial 13/84: match'
+36583,Stimulus,presented,9
+37189,Stimulus,presented,35
+38389,stdout,received,'Trial 14/84: target'
+38391,Stimulus,presented,14
+38391,Keyboard,received,32,check
+38403,Stimulus,presented,36
+39603,stdout,received,'Trial 15/84: nontarget_filler'
+39604,Stimulus,presented,7
+39604,Keyboard,received,32,check
+39610,Stimulus,presented,37
+40810,stdout,received,'Trial 16/84: match'
+40811,Stimulus,presented,8
+41417,Stimulus,presented,38
+42617,stdout,received,'Trial 17/84: target'
+42619,Stimulus,presented,14
+43223,Stimulus,presented,39
+44423,stdout,received,'Trial 18/84: nontarget_filler'
+44425,Stimulus,presented,10
+45030,Stimulus,presented,40
+46230,stdout,received,'Trial 19/84: mismatch_filler'
+46231,Stimulus,presented,20
+46632,Keyboard,received,32,check
+46638,Stimulus,presented,41
+47838,stdout,received,'Trial 20/84: mismatch'
+47839,Stimulus,presented,20
+48109,Keyboard,received,32,check
+48113,Stimulus,presented,42
+49313,stdout,received,'Trial 21/84: target'
+49314,Stimulus,presented,14
+49314,Keyboard,received,32,check
+49322,Stimulus,presented,43
+50522,stdout,received,'Trial 22/84: mismatch'
+50525,Stimulus,presented,18
+50525,Keyboard,received,32,check
+50534,Stimulus,presented,44
+51734,stdout,received,'Trial 23/84: target'
+51738,Stimulus,presented,14
+51738,Experiment,paused
+51740,Stimulus,presented,45
+52762,Keyboard,received,y,wait_char
+52762,Experiment,ended
+52769,Stimulus,presented,45
