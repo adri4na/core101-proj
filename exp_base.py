@@ -154,7 +154,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
 
             # Score response immediately on key press or timeout
             did_press = key is not None
-            if condition in ["potential", "target"]:
+            if condition in ["target"]:
                 correct = did_press
             else:  # "no_potential" or "bottom_only"
                 correct = not did_press

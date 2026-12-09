@@ -157,7 +157,7 @@ with open(csv_filename, mode="w", newline="") as csvfile:
         # True if spacebar clicked on matches ("potential") or "target",
         # False if spacebar clicked on "no_potential" (mismatch) or "bottom_only"
         did_press = key is not None
-        if condition in ["potential", "target"]:
+        if condition in ["target"]:
             correct = did_press
         else:  # "no_potential" or "bottom_only"
             correct = not did_press
