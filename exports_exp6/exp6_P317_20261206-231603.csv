@@ -1,2 +1,0 @@
-experiment,participant_id,session_id,trial_index,trial_type,stimulus,response,correct,rt_ms,timestamp,dev_mode,simulated,timing_scale,prime_or_target,stim_shape,color,family,match_id,prev_shape,prev_color,condition,color_match
-exp6,317,20261206-231603,1,prime,ci_pot_step_blue,,0,,2026-12-06T23:16:07.665,0,0,1.0,prime,circle,blue,step,3,,,,
