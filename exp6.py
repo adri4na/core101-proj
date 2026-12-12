@@ -12,14 +12,15 @@ Images come from stimuli_cache/. Rebuild them with: python stimuli_factory.py
 """
 import random
 import sys
+from functools import lru_cache
 from pathlib import Path
 
-from expyriment import stimuli
+from expyriment import misc, stimuli
 from expyriment.misc import constants as K
 
 import common
 import config as C
-from stimuli_factory import StimulusLibrary
+from stimuli_factory import COLOUR_RGB, StimulusLibrary
 
 EXPERIMENT_ID = "exp6"
 TITLE = "Experiment 6 - colour"
@@ -30,6 +31,16 @@ EXTRA_COLUMNS = [
 SHAPES = ("circle", "square")
 COLOURS = ("blue", "yellow")
 SIM_RT_MS = 450
+PRACTICE_N = 5
+
+INK = (235, 235, 235)
+MUTED = (160, 160, 160)
+RULE = (95, 95, 95)
+BLUE = COLOUR_RGB["blue"]
+YELLOW = COLOUR_RGB["yellow"]
+GREEN = C.HIT_COLOUR
+RED = C.FA_COLOUR
+PAGE_W = 640          # text column width, in dev-window pixels
 
 
 def _key(shape, colour, family=None):
@@ -146,7 +157,10 @@ def _present(picture, progress):
 
 
 def _run_colour(exp, session, logger, lib, trials):
-    """600 ms image, 1200 ms blank. B or Y accepted for the whole 1800 ms."""
+    """600 ms image, 1200 ms blank. B or Y accepted for the whole 1800 ms.
+
+    Pass logger=None to run without writing rows (used for practice).
+    """
     scale = session.timing_scale
     stim_ms = int(C.STIM_MS * scale)
     window_ms = int(C.RESPONSE_WINDOW_MS * scale)
@@ -195,24 +209,150 @@ def _run_colour(exp, session, logger, lib, trials):
                     show()
             exp.clock.wait(1)
 
-        logger.log(
-            trial_index=i,
-            trial_type=trial["trial_type"],
-            stimulus=trial["key"],
-            response=response,
-            correct=int(response == correct_key),
-            rt_ms=round(rt, 1) if rt is not None else "",
-            prime_or_target=trial["prime_or_target"],
-            stim_shape=trial["stim_shape"],
-            color=trial["color"],
-            family=trial["family"],
-            match_id=trial["match_id"],
-            prev_shape=trial["prev_shape"],
-            prev_color=trial["prev_color"],
-            condition=trial["condition"],
-            color_match=trial["color_match"],
-        )
+        if logger is not None:
+            logger.log(
+                trial_index=i,
+                trial_type=trial["trial_type"],
+                stimulus=trial["key"],
+                response=response,
+                correct=int(response == correct_key),
+                rt_ms=round(rt, 1) if rt is not None else "",
+                prime_or_target=trial["prime_or_target"],
+                stim_shape=trial["stim_shape"],
+                color=trial["color"],
+                family=trial["family"],
+                match_id=trial["match_id"],
+                prev_shape=trial["prev_shape"],
+                prev_color=trial["prev_color"],
+                condition=trial["condition"],
+                color_match=trial["color_match"],
+            )
     pics[(blank, "neutral")].present()
+
+
+def _practice_trials(trials, rng):
+    """Five short practice items drawn from the full set (order independent)."""
+    pool = list(trials)
+    rng.shuffle(pool)
+    return pool[:PRACTICE_N]
+
+
+# ---------------------------------------------------------- instruction pages
+@lru_cache(maxsize=1)
+def _font():
+    for name in ("Avenir Next", "Helvetica Neue", "FreeSans"):
+        path = misc.find_font(name)
+        if path:
+            return path
+    return None
+
+
+def _text(exp, text, size, colour=INK, bold=False):
+    return stimuli.TextLine(text, text_font=_font(), text_size=common.spx(exp, size),
+                            text_colour=colour, text_bold=bold)
+
+
+def _keycap(exp, label, fill, ink=(25, 25, 25), size=19):
+    """Keyboard-key badge: rounded filled box with the key name."""
+    letter = _text(exp, label, size, ink, bold=True)
+    tw, th = letter.surface_size
+    h = th + common.spx(exp, 8)
+    w = max(h, tw + common.spx(exp, 18))
+    badge = stimuli.Canvas((w, h), colour=C.BG_COLOUR)
+    stimuli.Rectangle((w, h), colour=fill, corner_rounding=common.spx(exp, 6)).plot(badge)
+    letter.plot(badge)
+    return badge
+
+
+def _row(screen, exp, y, parts, indent=0):
+    """Plot parts left to right from the left edge of the text column.
+    An int in parts is a horizontal gap in dev-window pixels."""
+    x = -common.spx(exp, PAGE_W) // 2 + common.spx(exp, indent)
+    y = common.spx(exp, y)
+    for part in parts:
+        if isinstance(part, int):
+            x += common.spx(exp, part)
+            continue
+        w = part.surface_size[0]
+        part.position = (x + w // 2, y)
+        part.plot(screen)
+        x += w
+
+
+def _rule(screen, exp, y):
+    stimuli.Rectangle((common.spx(exp, PAGE_W), max(1, common.spx(exp, 2))), colour=RULE,
+                      position=(0, common.spx(exp, y))).plot(screen)
+
+
+def _header(screen, exp, title):
+    _row(screen, exp, 250, [_text(exp, "EXPERIMENT 6", 15, MUTED, bold=True)])
+    _row(screen, exp, 218, [_text(exp, title, 34, INK, bold=True)])
+    _rule(screen, exp, 190)
+
+
+def _footer(screen, exp, text):
+    _rule(screen, exp, -238)
+    _row(screen, exp, -262, [_text(exp, text, 15, MUTED)])
+
+
+def _bullet(exp, *parts, size=20):
+    return [_text(exp, "•", size, MUTED), 14,
+            *(_text(exp, p, size) if isinstance(p, str) else p for p in parts)]
+
+
+def _welcome_page(exp, practised=False):
+    """Returns True for practice (SPACE), False to go on to the experiment (S)."""
+    t = lambda s, colour=INK, bold=False: _text(exp, s, 20, colour, bold)
+    scr = stimuli.BlankScreen()
+    _header(scr, exp, "Colour Task")
+    _row(scr, exp, 160, [_text(exp, "Welcome, and thank you for taking part.", 20, MUTED)])
+
+    _row(scr, exp, 118, _bullet(exp, "You will see blocky shapes, one at a time."))
+    _row(scr, exp, 80, _bullet(exp, "Press", 8, _keycap(exp, "B", BLUE), 8,
+                               "if the shape is ", t("BLUE", BLUE, True), "."))
+    _row(scr, exp, 42, _bullet(exp, "Press", 8, _keycap(exp, "Y", YELLOW), 8,
+                               "if the shape is ", t("YELLOW", YELLOW, True), "."))
+    _row(scr, exp, 4, _bullet(exp, "Images are brief, so please respond quickly and accurately."))
+    _row(scr, exp, -34, _bullet(exp, "The frame turns ", t("green", GREEN, True),
+                                " when correct and ", t("red", RED, True), " when incorrect."))
+    _rule(scr, exp, -66)
+
+    if practised:
+        question = "Would you like to practise once more?"
+        space_row = [t(f"Redo practice ({PRACTICE_N} trials)")]
+        s_label = "Continue to the experiment"
+    else:
+        question = "First time? We recommend a short practice."
+        space_row = [t(f"Begin practice ({PRACTICE_N} trials)"),
+                     _text(exp, "   recommended", 17, MUTED)]
+        s_label = "Skip practice and continue to the experiment"
+    _row(scr, exp, -98, [_text(exp, question, 20, INK, True)])
+    _row(scr, exp, -140, [_keycap(exp, "SPACE", INK), 16, *space_row])
+    _row(scr, exp, -182, [_keycap(exp, "S", INK), 16, t(s_label)])
+    _footer(scr, exp, "Practice trials are not recorded.")
+    scr.present()
+
+    exp.keyboard.clear()
+    key, _ = exp.keyboard.wait(keys=[K.K_SPACE, K.K_s])
+    return key == K.K_SPACE
+
+
+def _ready_page(exp, n_trials, practised):
+    t = lambda s, colour=INK, bold=False: _text(exp, s, 20, colour, bold)
+    scr = stimuli.BlankScreen()
+    _header(scr, exp, "Practice complete" if practised else "Ready to begin")
+    _row(scr, exp, 140, [t("Thank you. The experiment will begin next.")])
+    _row(scr, exp, 90, _bullet(exp, f"There are {n_trials} trials, about four minutes."))
+    _row(scr, exp, 52, _bullet(exp, "Keep one finger on", 8, _keycap(exp, "B", BLUE), 8,
+                               "and one on", 8, _keycap(exp, "Y", YELLOW), "."))
+    _row(scr, exp, 14, _bullet(exp, "Please respond as quickly and accurately as you can."))
+    _rule(scr, exp, -66)
+    _row(scr, exp, -110, [_keycap(exp, "SPACE", INK), 16, t("Start the experiment")])
+    _footer(scr, exp, "From here on, every response is recorded.")
+    scr.present()
+
+    exp.keyboard.clear()
+    exp.keyboard.wait(keys=[K.K_SPACE])
 
 
 def run(exp, session):
@@ -224,15 +364,13 @@ def run(exp, session):
     logger = session.logger(EXPERIMENT_ID, EXTRA_COLUMNS)
     try:
         if not session.simulate:
-            common.show_text(
-                exp,
-                "You will see blocky shapes, one at a time.\n\n"
-                "Press B if the shape is BLUE.\n"
-                "Press Y if the shape is YELLOW.\n\n"
-                "Each image is only on screen briefly. The frame turns green\n"
-                "when the colour you reported is right, and red when it is wrong.\n\n"
-                f"There are {len(trials)} trials.",
-            )
+            practice_rng = random.Random(
+                f"{session.participant_id}-{session.session_id}-{EXPERIMENT_ID}-practice")
+            practised = False
+            while _welcome_page(exp, practised):
+                _run_colour(exp, session, None, lib, _practice_trials(trials, practice_rng))
+                practised = True
+            _ready_page(exp, len(trials), practised)
         _run_colour(exp, session, logger, lib, trials)
     finally:
         logger.close()
