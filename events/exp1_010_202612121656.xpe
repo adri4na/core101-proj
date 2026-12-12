@@ -1,0 +1,176 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 16:56:52
+#sha1: b0a1a6
+#modules: config.py (8ac812)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+4979,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_1.png
+4981,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_1.png
+4983,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_2.png
+4985,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_2.png
+4986,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_3.png
+4988,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_3.png
+4990,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_4.png
+4991,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_4.png
+4992,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_5.png
+4994,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_5.png
+4995,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_6.png
+4996,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_6.png
+4998,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_1.png
+4999,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_1.png
+5001,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_2.png
+5003,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_2.png
+5005,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_3.png
+5007,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_3.png
+5009,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_4.png
+5011,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_4.png
+5012,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_5.png
+5014,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_5.png
+5015,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_6.png
+5016,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_6.png
+5018,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_1.png
+5020,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_1.png
+5021,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_2.png
+5023,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_2.png
+5024,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_3.png
+5025,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_3.png
+5027,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_4.png
+5028,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_4.png
+5029,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_5.png
+5031,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_5.png
+5032,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_6.png
+5033,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_6.png
+5035,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/square.png
+5035,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/square.png
+10876,design,log,
+#design: #exp: Tetris Visual Task - 0 Deg
+#design: block_cnt,block_id,trial_cnt,trial_id,condition,duration,stim_id
+#design: 0,0,0,73,bottom_only,600,bottom_only_1
+#design: 0,0,1,10,target,600,target_1
+#design: 0,0,2,83,bottom_only,600,bottom_only_6
+#design: 0,0,3,77,bottom_only,600,bottom_only_3
+#design: 0,0,4,33,potential,600,potential_3
+#design: 0,0,5,49,no_potential,600,no_potential_1
+#design: 0,0,6,0,target,600,target_1
+#design: 0,0,7,30,potential,600,potential_2
+#design: 0,0,8,7,target,600,target_1
+#design: 0,0,9,25,potential,600,potential_1
+#design: 0,0,10,56,no_potential,600,no_potential_3
+#design: 0,0,11,80,bottom_only,600,bottom_only_5
+#design: 0,0,12,66,no_potential,600,no_potential_5
+#design: 0,0,13,45,potential,600,potential_6
+#design: 0,0,14,27,potential,600,potential_1
+#design: 0,0,15,46,potential,600,potential_6
+#design: 0,0,16,6,target,600,target_1
+#design: 0,0,17,58,no_potential,600,no_potential_3
+#design: 0,0,18,38,potential,600,potential_4
+#design: 0,0,19,55,no_potential,600,no_potential_2
+#design: 0,0,20,32,potential,600,potential_3
+#design: 0,0,21,48,no_potential,600,no_potential_1
+#design: 0,0,22,75,bottom_only,600,bottom_only_2
+#design: 0,0,23,64,no_potential,600,no_potential_5
+#design: 0,0,24,39,potential,600,potential_4
+#design: 0,0,25,37,potential,600,potential_4
+#design: 0,0,26,72,bottom_only,600,bottom_only_1
+#design: 0,0,27,62,no_potential,600,no_potential_4
+#design: 0,0,28,34,potential,600,potential_3
+#design: 0,0,29,44,potential,600,potential_6
+#design: 0,0,30,16,target,600,target_1
+#design: 0,0,31,50,no_potential,600,no_potential_1
+#design: 0,0,32,9,target,600,target_1
+#design: 0,0,33,31,potential,600,potential_2
+#design: 0,0,34,43,potential,600,potential_5
+#design: 0,0,35,40,potential,600,potential_5
+#design: 0,0,36,76,bottom_only,600,bottom_only_3
+#design: 0,0,37,41,potential,600,potential_5
+#design: 0,0,38,26,potential,600,potential_1
+#design: 0,0,39,20,target,600,target_1
+#design: 0,0,40,2,target,600,target_1
+#design: 0,0,41,22,target,600,target_1
+#design: 0,0,42,54,no_potential,600,no_potential_2
+#design: 0,0,43,36,potential,600,potential_4
+#design: 0,0,44,28,potential,600,potential_2
+#design: 0,0,45,15,target,600,target_1
+#design: 0,0,46,1,target,600,target_1
+#design: 0,0,47,68,no_potential,600,no_potential_6
+#design: 0,0,48,4,target,600,target_1
+#design: 0,0,49,60,no_potential,600,no_potential_4
+#design: 0,0,50,81,bottom_only,600,bottom_only_5
+#design: 0,0,51,63,no_potential,600,no_potential_4
+#design: 0,0,52,3,target,600,target_1
+#design: 0,0,53,35,potential,600,potential_3
+#design: 0,0,54,21,target,600,target_1
+#design: 0,0,55,79,bottom_only,600,bottom_only_4
+#design: 0,0,56,78,bottom_only,600,bottom_only_4
+#design: 0,0,57,17,target,600,target_1
+#design: 0,0,58,52,no_potential,600,no_potential_2
+#design: 0,0,59,47,potential,600,potential_6
+#design: 0,0,60,82,bottom_only,600,bottom_only_6
+#design: 0,0,61,53,no_potential,600,no_potential_2
+#design: 0,0,62,65,no_potential,600,no_potential_5
+#design: 0,0,63,5,target,600,target_1
+#design: 0,0,64,19,target,600,target_1
+#design: 0,0,65,23,target,600,target_1
+#design: 0,0,66,71,no_potential,600,no_potential_6
+#design: 0,0,67,11,target,600,target_1
+#design: 0,0,68,18,target,600,target_1
+#design: 0,0,69,70,no_potential,600,no_potential_6
+#design: 0,0,70,67,no_potential,600,no_potential_5
+#design: 0,0,71,42,potential,600,potential_5
+#design: 0,0,72,29,potential,600,potential_2
+#design: 0,0,73,13,target,600,target_1
+#design: 0,0,74,14,target,600,target_1
+#design: 0,0,75,8,target,600,target_1
+#design: 0,0,76,61,no_potential,600,no_potential_4
+#design: 0,0,77,24,potential,600,potential_1
+#design: 0,0,78,12,target,600,target_1
+#design: 0,0,79,51,no_potential,600,no_potential_1
+#design: 0,0,80,69,no_potential,600,no_potential_6
+#design: 0,0,81,57,no_potential,600,no_potential_3
+#design: 0,0,82,74,bottom_only,600,bottom_only_2
+#design: 0,0,83,59,no_potential,600,no_potential_3
+10876,design,logged,
+10876,Experiment,started
+10895,Stimulus,presented,22
+11728,Keyboard,received,32,wait
+11745,Stimulus,presented,23
+12272,Keyboard,received,32,wait
+12276,Stimulus,presented,0
+12876,Keyboard,received,None,wait
+12895,Stimulus,presented,20
+13412,Stimulus,presented,19
+14627,Stimulus,presented,18
+15227,Keyboard,received,None,wait
+15246,Stimulus,presented,21
+15761,Stimulus,presented,19
+16977,Stimulus,presented,5
+17577,Keyboard,received,None,wait
+17594,Stimulus,presented,20
+18111,Stimulus,presented,19
+19327,Stimulus,presented,2
+19927,Keyboard,received,None,wait
+19944,Stimulus,presented,20
+20461,Stimulus,presented,19
+21678,Stimulus,presented,8
+22278,Keyboard,received,None,wait
+22294,Stimulus,presented,20
+22811,Stimulus,presented,19
+24028,Stimulus,presented,12
+24628,Keyboard,received,None,wait
+24644,Stimulus,presented,20
+25161,Stimulus,presented,19
+26378,Stimulus,presented,18
+26978,Keyboard,received,None,wait
+26995,Stimulus,presented,21
+27511,Stimulus,presented,19
+28728,Stimulus,presented,7
+29328,Keyboard,received,None,wait
+29345,Stimulus,presented,20
+29861,Stimulus,presented,19
+31078,Stimulus,presented,18
+31387,Experiment,paused
+31394,Stimulus,presented,25
+32643,Keyboard,received,y,wait_char
+32643,Experiment,ended
+32661,Stimulus,presented,25

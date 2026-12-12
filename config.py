@@ -10,7 +10,7 @@ FEEDBACK_DURATION_MS = 500
 BORDER_THICKNESS_PX = 20
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-STIM_DIR = os.path.join(BASE_DIR, "Images")
+STIM_DIR = os.path.join(BASE_DIR, "squares")
 
 
 def load_category(prefix, count, rotation=0):
@@ -42,25 +42,6 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     blank = xp.stimuli.BlankScreen()
     blank.preload()
 
-    # Create and preload hollow feedback borders after screen initialization
-    screen_w, screen_h = exp.screen.size
-    border_size = (screen_w - BORDER_THICKNESS_PX, screen_h - BORDER_THICKNESS_PX)
-
-    green_border = xp.stimuli.Rectangle(
-        size=border_size,
-        colour=xp.misc.constants.C_GREEN,
-        line_width=BORDER_THICKNESS_PX,
-        position=(0, 0),
-    )
-    red_border = xp.stimuli.Rectangle(
-        size=border_size,
-        colour=xp.misc.constants.C_RED,
-        line_width=BORDER_THICKNESS_PX,
-        position=(0, 0),
-    )
-    green_border.preload()
-    red_border.preload()
-
     # Randomise the 84 trials
     block = xp.design.Block(name="Main Block")
 
@@ -89,6 +70,24 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     # Randomize all 84 trials
     block.shuffle_trials()
     exp.add_block(block)
+
+    screen_w, screen_h = exp.screen.size
+    border_size = (screen_w - BORDER_THICKNESS_PX, screen_h - BORDER_THICKNESS_PX)
+
+    green_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_GREEN,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    red_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_RED,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    green_border.preload()
+    red_border.preload()
 
     # Welcome and instruction screen
     box_size = (int(screen_w * 0.88), int(screen_h * 0.88))
