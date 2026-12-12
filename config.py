@@ -90,7 +90,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     block.shuffle_trials()
     exp.add_block(block)
 
-    # Welcome and instruction screen
+    # Welcome, instruction, and save prompt screens
     box_size = (int(screen_w * 0.88), int(screen_h * 0.88))
 
     welcome_screen = xp.stimuli.TextScreen(
@@ -117,8 +117,20 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
         size=box_size,
     )
 
+    save_prompt_screen = xp.stimuli.TextScreen(
+        heading="Task Complete",
+        text=(
+            "Would you like to save your trial run?\n\n"
+            "Press Y to Save  |  Press N to Discard"
+        ),
+        heading_size=56,
+        text_size=36,
+        size=box_size,
+    )
+
     welcome_screen.preload()
     rules_screen.preload()
+    save_prompt_screen.preload()
 
     # Run Experiment
     xp.control.start(skip_ready_screen=True)
@@ -129,54 +141,65 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     rules_screen.present()
     exp.keyboard.wait(xp.misc.constants.K_SPACE)
 
-    csv_filename = os.path.join(BASE_DIR, f"{file_prefix}_subject_{exp.subject}_trials.csv")
+    # Store trial rows in memory until the block finishes
+    trial_rows = []
 
-    with open(csv_filename, mode="w", newline="") as csvfile:
-        writer = csv.writer(csvfile)
-        writer.writerow([
-            "subject_id", "rotation_deg", "trial_num",
-            "condition", "stim_id", "key_pressed", "rt_ms", "correct"
+    for trial_num, trial in enumerate(block.trials, start=1):
+        duration = trial.get_factor("duration")
+        condition = trial.get_factor("condition")
+        stim_id = trial.get_factor("stim_id")
+
+        # Present stimulus for up to duration; advances immediately on SPACEBAR
+        trial.stimuli[0].present()
+        key, rt = exp.keyboard.wait(
+            keys=[xp.misc.constants.K_SPACE],
+            duration=duration,
+            process_control_events=True,
+        )
+
+        # Score response immediately on key press or timeout
+        did_press = key is not None
+        if condition == "target":
+            correct = did_press
+        else:  # "potential", "no_potential" or "bottom_only"
+            correct = not did_press
+
+        # Feedback only if the participant pressed
+        if did_press:
+            # Pressing on a target is correct (green); pressing on anything else is wrong (red)
+            feedback_border = green_border if condition == "target" else red_border
+            trial.stimuli[0].present(clear=True, update=False)
+            feedback_border.present(clear=False, update=True)
+            exp.clock.wait(FEEDBACK_DURATION_MS)
+        # no press -> no border, go straight to the blank screen
+
+        blank.present()
+        exp.clock.wait(BLANK_DURATION_MS)
+
+        # Then show blank screen before logging and advancing
+        blank.present()
+        exp.clock.wait(BLANK_DURATION_MS)
+
+        trial_rows.append([
+            exp.subject, rotation, trial_num,
+            condition, stim_id, key, rt, correct
         ])
 
-        for trial_num, trial in enumerate(block.trials, start=1):
-            duration = trial.get_factor("duration")
-            condition = trial.get_factor("condition")
-            stim_id = trial.get_factor("stim_id")
+    # Ask participant if they want to save once all trials are complete
+    save_prompt_screen.present()
+    choice, _ = exp.keyboard.wait(
+        keys=[xp.misc.constants.K_y, xp.misc.constants.K_n],
+        process_control_events=True,
+    )
 
-            # Present stimulus for up to duration; advances immediately on SPACEBAR
-            trial.stimuli[0].present()
-            key, rt = exp.keyboard.wait(
-                keys=[xp.misc.constants.K_SPACE],
-                duration=duration,
-                process_control_events=True,
-            )
-
-            # Score response immediately on key press or timeout
-            did_press = key is not None
-            if condition == "target":
-                correct = did_press
-            else:  # "potential", "no_potential" or "bottom_only"
-                correct = not did_press
-
-            # Feedback only if the participant pressed
-            if did_press:
-                # Pressing on a target is correct (green); pressing on anything else is wrong (red)
-                feedback_border = green_border if condition == "target" else red_border
-                trial.stimuli[0].present(clear=True, update=False)
-                feedback_border.present(clear=False, update=True)
-                exp.clock.wait(FEEDBACK_DURATION_MS)
-            # no press -> no border, go straight to the blank screen
-
-            blank.present()
-            exp.clock.wait(BLANK_DURATION_MS)
-
-            # Then show blank screen before logging and advancing
-            blank.present()
-            exp.clock.wait(BLANK_DURATION_MS)
-
+    if choice == xp.misc.constants.K_y:
+        csv_filename = os.path.join(BASE_DIR, f"{file_prefix}_subject_{exp.subject}_trials.csv")
+        with open(csv_filename, mode="w", newline="") as csvfile:
+            writer = csv.writer(csvfile)
             writer.writerow([
-                exp.subject, rotation, trial_num,
-                condition, stim_id, key, rt, correct
+                "subject_id", "rotation_deg", "trial_num",
+                "condition", "stim_id", "key_pressed", "rt_ms", "correct"
             ])
+            writer.writerows(trial_rows)
 
     xp.control.end()
