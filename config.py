@@ -42,6 +42,25 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     blank = xp.stimuli.BlankScreen()
     blank.preload()
 
+    # Create and preload hollow feedback borders after screen initialization
+    screen_w, screen_h = exp.screen.size
+    border_size = (screen_w - BORDER_THICKNESS_PX, screen_h - BORDER_THICKNESS_PX)
+
+    green_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_GREEN,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    red_border = xp.stimuli.Rectangle(
+        size=border_size,
+        colour=xp.misc.constants.C_RED,
+        line_width=BORDER_THICKNESS_PX,
+        position=(0, 0),
+    )
+    green_border.preload()
+    red_border.preload()
+
     # Randomise the 84 trials
     block = xp.design.Block(name="Main Block")
 
@@ -70,24 +89,6 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
     # Randomize all 84 trials
     block.shuffle_trials()
     exp.add_block(block)
-
-    screen_w, screen_h = exp.screen.size
-    border_size = (screen_w - BORDER_THICKNESS_PX, screen_h - BORDER_THICKNESS_PX)
-
-    green_border = xp.stimuli.Rectangle(
-        size=border_size,
-        colour=xp.misc.constants.C_GREEN,
-        line_width=BORDER_THICKNESS_PX,
-        position=(0, 0),
-    )
-    red_border = xp.stimuli.Rectangle(
-        size=border_size,
-        colour=xp.misc.constants.C_RED,
-        line_width=BORDER_THICKNESS_PX,
-        position=(0, 0),
-    )
-    green_border.preload()
-    red_border.preload()
 
     # Welcome and instruction screen
     box_size = (int(screen_w * 0.88), int(screen_h * 0.88))
@@ -152,15 +153,22 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
 
             # Score response immediately on key press or timeout
             did_press = key is not None
-            if condition in ["target"]:
+            if condition == "target":
                 correct = did_press
-            else:  # "no_potential" or "bottom_only"
+            else:  # "potential", "no_potential" or "bottom_only"
                 correct = not did_press
 
-            # Immediately display green (correct) or red (incorrect) border
-            feedback_border = green_border if correct else red_border
-            feedback_border.present()
-            exp.clock.wait(FEEDBACK_DURATION_MS)
+            # Feedback only if the participant pressed
+            if did_press:
+                # Pressing on a target is correct (green); pressing on anything else is wrong (red)
+                feedback_border = green_border if condition == "target" else red_border
+                trial.stimuli[0].present(clear=True, update=False)
+                feedback_border.present(clear=False, update=True)
+                exp.clock.wait(FEEDBACK_DURATION_MS)
+            # no press -> no border, go straight to the blank screen
+
+            blank.present()
+            exp.clock.wait(BLANK_DURATION_MS)
 
             # Then show blank screen before logging and advancing
             blank.present()

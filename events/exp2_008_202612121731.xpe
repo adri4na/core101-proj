@@ -1,0 +1,526 @@
+#Expyriment 1.0.1 (Python 3.10.9), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 17:31:21
+#sha1: f17be0
+#modules: config.py (b9d76f)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='MacBookAir.lan', release='27.2.0', version='Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+4865,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_1.png
+4866,Stimulus,rotated,0, degree=90
+4870,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_2.png
+4870,Stimulus,rotated,1, degree=90
+4873,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_3.png
+4873,Stimulus,rotated,2, degree=90
+4876,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_4.png
+4876,Stimulus,rotated,3, degree=90
+4879,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_5.png
+4879,Stimulus,rotated,4, degree=90
+4882,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/bottom_6.png
+4882,Stimulus,rotated,5, degree=90
+4884,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_1.png
+4885,Stimulus,rotated,6, degree=90
+4888,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_2.png
+4889,Stimulus,rotated,7, degree=90
+4892,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_3.png
+4893,Stimulus,rotated,8, degree=90
+4896,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_4.png
+4897,Stimulus,rotated,9, degree=90
+4899,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_5.png
+4900,Stimulus,rotated,10, degree=90
+4902,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/match_6.png
+4902,Stimulus,rotated,11, degree=90
+4904,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_1.png
+4905,Stimulus,rotated,12, degree=90
+4907,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_2.png
+4908,Stimulus,rotated,13, degree=90
+4910,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_3.png
+4911,Stimulus,rotated,14, degree=90
+4913,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_4.png
+4914,Stimulus,rotated,15, degree=90
+4919,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_5.png
+4920,Stimulus,rotated,16, degree=90
+4922,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/mismatch_6.png
+4923,Stimulus,rotated,17, degree=90
+4924,Picture,loaded,/Users/azhardaho/Documents/Cog-Sup/Exp Approach/Tetris/core101-proj/squares/square.png
+4925,Stimulus,rotated,18, degree=90
+10930,design,log,
+#design: #exp: Tetris Visual Task - 90 Deg
+#design: block_cnt,block_id,trial_cnt,trial_id,condition,duration,stim_id
+#design: 0,0,0,3,target,600,target_1
+#design: 0,0,1,4,target,600,target_1
+#design: 0,0,2,61,no_potential,600,no_potential_4
+#design: 0,0,3,0,target,600,target_1
+#design: 0,0,4,65,no_potential,600,no_potential_5
+#design: 0,0,5,42,potential,600,potential_5
+#design: 0,0,6,58,no_potential,600,no_potential_3
+#design: 0,0,7,35,potential,600,potential_3
+#design: 0,0,8,56,no_potential,600,no_potential_3
+#design: 0,0,9,83,bottom_only,600,bottom_only_6
+#design: 0,0,10,27,potential,600,potential_1
+#design: 0,0,11,57,no_potential,600,no_potential_3
+#design: 0,0,12,33,potential,600,potential_3
+#design: 0,0,13,50,no_potential,600,no_potential_1
+#design: 0,0,14,14,target,600,target_1
+#design: 0,0,15,10,target,600,target_1
+#design: 0,0,16,17,target,600,target_1
+#design: 0,0,17,53,no_potential,600,no_potential_2
+#design: 0,0,18,23,target,600,target_1
+#design: 0,0,19,78,bottom_only,600,bottom_only_4
+#design: 0,0,20,37,potential,600,potential_4
+#design: 0,0,21,59,no_potential,600,no_potential_3
+#design: 0,0,22,38,potential,600,potential_4
+#design: 0,0,23,6,target,600,target_1
+#design: 0,0,24,46,potential,600,potential_6
+#design: 0,0,25,15,target,600,target_1
+#design: 0,0,26,75,bottom_only,600,bottom_only_2
+#design: 0,0,27,13,target,600,target_1
+#design: 0,0,28,60,no_potential,600,no_potential_4
+#design: 0,0,29,76,bottom_only,600,bottom_only_3
+#design: 0,0,30,11,target,600,target_1
+#design: 0,0,31,47,potential,600,potential_6
+#design: 0,0,32,79,bottom_only,600,bottom_only_4
+#design: 0,0,33,69,no_potential,600,no_potential_6
+#design: 0,0,34,5,target,600,target_1
+#design: 0,0,35,55,no_potential,600,no_potential_2
+#design: 0,0,36,81,bottom_only,600,bottom_only_5
+#design: 0,0,37,29,potential,600,potential_2
+#design: 0,0,38,8,target,600,target_1
+#design: 0,0,39,72,bottom_only,600,bottom_only_1
+#design: 0,0,40,1,target,600,target_1
+#design: 0,0,41,43,potential,600,potential_5
+#design: 0,0,42,73,bottom_only,600,bottom_only_1
+#design: 0,0,43,30,potential,600,potential_2
+#design: 0,0,44,9,target,600,target_1
+#design: 0,0,45,49,no_potential,600,no_potential_1
+#design: 0,0,46,19,target,600,target_1
+#design: 0,0,47,34,potential,600,potential_3
+#design: 0,0,48,22,target,600,target_1
+#design: 0,0,49,54,no_potential,600,no_potential_2
+#design: 0,0,50,32,potential,600,potential_3
+#design: 0,0,51,71,no_potential,600,no_potential_6
+#design: 0,0,52,41,potential,600,potential_5
+#design: 0,0,53,7,target,600,target_1
+#design: 0,0,54,24,potential,600,potential_1
+#design: 0,0,55,16,target,600,target_1
+#design: 0,0,56,51,no_potential,600,no_potential_1
+#design: 0,0,57,77,bottom_only,600,bottom_only_3
+#design: 0,0,58,12,target,600,target_1
+#design: 0,0,59,25,potential,600,potential_1
+#design: 0,0,60,21,target,600,target_1
+#design: 0,0,61,66,no_potential,600,no_potential_5
+#design: 0,0,62,45,potential,600,potential_6
+#design: 0,0,63,63,no_potential,600,no_potential_4
+#design: 0,0,64,39,potential,600,potential_4
+#design: 0,0,65,48,no_potential,600,no_potential_1
+#design: 0,0,66,26,potential,600,potential_1
+#design: 0,0,67,70,no_potential,600,no_potential_6
+#design: 0,0,68,52,no_potential,600,no_potential_2
+#design: 0,0,69,31,potential,600,potential_2
+#design: 0,0,70,40,potential,600,potential_5
+#design: 0,0,71,74,bottom_only,600,bottom_only_2
+#design: 0,0,72,28,potential,600,potential_2
+#design: 0,0,73,68,no_potential,600,no_potential_6
+#design: 0,0,74,18,target,600,target_1
+#design: 0,0,75,62,no_potential,600,no_potential_4
+#design: 0,0,76,44,potential,600,potential_6
+#design: 0,0,77,20,target,600,target_1
+#design: 0,0,78,82,bottom_only,600,bottom_only_6
+#design: 0,0,79,67,no_potential,600,no_potential_5
+#design: 0,0,80,36,potential,600,potential_4
+#design: 0,0,81,64,no_potential,600,no_potential_5
+#design: 0,0,82,2,target,600,target_1
+#design: 0,0,83,80,bottom_only,600,bottom_only_5
+10930,design,logged,
+10930,Experiment,started
+10948,Stimulus,presented,22
+11659,Keyboard,received,32,wait
+11664,Stimulus,presented,23
+12634,Keyboard,received,32,wait
+12647,Stimulus,presented,18
+13117,Keyboard,received,32,wait
+13117,Stimulus,presented,18
+13131,Stimulus,presented,20
+13649,Stimulus,presented,19
+14864,Stimulus,presented,19
+16080,Stimulus,presented,18
+16539,Keyboard,received,32,wait
+16539,Stimulus,presented,18
+16547,Stimulus,presented,20
+17063,Stimulus,presented,19
+18281,Stimulus,presented,19
+19497,Stimulus,presented,15
+20097,Keyboard,received,None,wait
+20113,Stimulus,presented,19
+21331,Stimulus,presented,19
+22547,Stimulus,presented,18
+23076,Keyboard,received,32,wait
+23077,Stimulus,presented,18
+23080,Stimulus,presented,20
+23597,Stimulus,presented,19
+24813,Stimulus,presented,19
+26030,Stimulus,presented,16
+26630,Keyboard,received,None,wait
+26647,Stimulus,presented,19
+27864,Stimulus,presented,19
+29080,Stimulus,presented,10
+29680,Keyboard,received,None,wait
+29697,Stimulus,presented,19
+30914,Stimulus,presented,19
+32130,Stimulus,presented,14
+32730,Keyboard,received,None,wait
+32747,Stimulus,presented,19
+33965,Stimulus,presented,19
+35180,Stimulus,presented,8
+35780,Keyboard,received,None,wait
+35797,Stimulus,presented,19
+37014,Stimulus,presented,19
+38230,Stimulus,presented,14
+38830,Keyboard,received,None,wait
+38847,Stimulus,presented,19
+40065,Stimulus,presented,19
+41281,Stimulus,presented,5
+41881,Keyboard,received,None,wait
+41897,Stimulus,presented,19
+43115,Stimulus,presented,19
+44331,Stimulus,presented,6
+44931,Keyboard,received,None,wait
+44948,Stimulus,presented,19
+46165,Stimulus,presented,19
+47381,Stimulus,presented,14
+47981,Keyboard,received,None,wait
+47997,Stimulus,presented,19
+49215,Stimulus,presented,19
+50431,Stimulus,presented,8
+51031,Keyboard,received,None,wait
+51048,Stimulus,presented,19
+52265,Stimulus,presented,19
+53481,Stimulus,presented,12
+54081,Keyboard,received,None,wait
+54098,Stimulus,presented,19
+55314,Stimulus,presented,19
+56531,Stimulus,presented,18
+57067,Keyboard,received,32,wait
+57067,Stimulus,presented,18
+57081,Stimulus,presented,20
+57597,Stimulus,presented,19
+58814,Stimulus,presented,19
+60032,Stimulus,presented,18
+60501,Keyboard,received,32,wait
+60501,Stimulus,presented,18
+60514,Stimulus,presented,20
+61031,Stimulus,presented,19
+62249,Stimulus,presented,19
+63464,Stimulus,presented,18
+64048,Keyboard,received,32,wait
+64048,Stimulus,presented,18
+64065,Stimulus,presented,20
+64581,Stimulus,presented,19
+65799,Stimulus,presented,19
+67014,Stimulus,presented,13
+67614,Keyboard,received,None,wait
+67631,Stimulus,presented,19
+68849,Stimulus,presented,19
+70065,Stimulus,presented,18
+70600,Keyboard,received,32,wait
+70600,Stimulus,presented,18
+70614,Stimulus,presented,20
+71132,Stimulus,presented,19
+72348,Stimulus,presented,19
+73566,Stimulus,presented,3
+74166,Keyboard,received,None,wait
+74181,Stimulus,presented,19
+75399,Stimulus,presented,19
+76614,Stimulus,presented,9
+77214,Keyboard,received,None,wait
+77231,Stimulus,presented,19
+78449,Stimulus,presented,19
+79664,Stimulus,presented,14
+80264,Keyboard,received,None,wait
+80281,Stimulus,presented,19
+81500,Stimulus,presented,19
+82715,Stimulus,presented,9
+83315,Keyboard,received,None,wait
+83331,Stimulus,presented,19
+84549,Stimulus,presented,19
+85765,Stimulus,presented,18
+86177,Keyboard,received,32,wait
+86177,Stimulus,presented,18
+86181,Stimulus,presented,20
+86698,Stimulus,presented,19
+87917,Stimulus,presented,19
+89131,Stimulus,presented,11
+89731,Keyboard,received,None,wait
+89748,Stimulus,presented,19
+90967,Stimulus,presented,19
+92182,Stimulus,presented,18
+92760,Keyboard,received,32,wait
+92760,Stimulus,presented,18
+92765,Stimulus,presented,20
+93282,Stimulus,presented,19
+94499,Stimulus,presented,19
+95715,Stimulus,presented,1
+96315,Keyboard,received,None,wait
+96331,Stimulus,presented,19
+97549,Stimulus,presented,19
+98765,Stimulus,presented,18
+99255,Keyboard,received,32,wait
+99255,Stimulus,presented,18
+99264,Stimulus,presented,20
+99781,Stimulus,presented,19
+101000,Stimulus,presented,19
+102215,Stimulus,presented,15
+102815,Keyboard,received,None,wait
+102831,Stimulus,presented,19
+104050,Stimulus,presented,19
+105265,Stimulus,presented,2
+105865,Keyboard,received,None,wait
+105882,Stimulus,presented,19
+107100,Stimulus,presented,19
+108315,Stimulus,presented,18
+108719,Keyboard,received,32,wait
+108719,Stimulus,presented,18
+108731,Stimulus,presented,20
+109248,Stimulus,presented,19
+110466,Stimulus,presented,19
+111682,Stimulus,presented,11
+112282,Keyboard,received,None,wait
+112298,Stimulus,presented,19
+113516,Stimulus,presented,19
+114732,Stimulus,presented,3
+115067,Keyboard,received,32,wait
+115067,Stimulus,presented,3
+115083,Stimulus,presented,21
+115598,Stimulus,presented,19
+116817,Stimulus,presented,19
+118032,Stimulus,presented,17
+118632,Keyboard,received,None,wait
+118649,Stimulus,presented,19
+119866,Stimulus,presented,19
+121082,Stimulus,presented,18
+121444,Keyboard,received,32,wait
+121444,Stimulus,presented,18
+121448,Stimulus,presented,20
+121965,Stimulus,presented,19
+123184,Stimulus,presented,19
+124398,Stimulus,presented,13
+124998,Keyboard,received,None,wait
+125015,Stimulus,presented,19
+126234,Stimulus,presented,19
+127448,Stimulus,presented,4
+128048,Keyboard,received,None,wait
+128065,Stimulus,presented,19
+129283,Stimulus,presented,19
+130499,Stimulus,presented,7
+131099,Keyboard,received,None,wait
+131115,Stimulus,presented,19
+132334,Stimulus,presented,19
+133548,Stimulus,presented,18
+134009,Keyboard,received,32,wait
+134009,Stimulus,presented,18
+134015,Stimulus,presented,20
+134532,Stimulus,presented,19
+135750,Stimulus,presented,19
+136965,Stimulus,presented,0
+137565,Keyboard,received,None,wait
+137582,Stimulus,presented,19
+138800,Stimulus,presented,19
+140015,Stimulus,presented,18
+140539,Keyboard,received,32,wait
+140539,Stimulus,presented,18
+140549,Stimulus,presented,20
+141066,Stimulus,presented,19
+142281,Stimulus,presented,19
+143499,Stimulus,presented,10
+144099,Keyboard,received,None,wait
+144115,Stimulus,presented,19
+145334,Stimulus,presented,19
+146549,Stimulus,presented,0
+147149,Keyboard,received,None,wait
+147166,Stimulus,presented,19
+148384,Stimulus,presented,19
+149598,Stimulus,presented,7
+150198,Keyboard,received,None,wait
+150215,Stimulus,presented,19
+151433,Stimulus,presented,19
+152649,Stimulus,presented,18
+153241,Keyboard,received,32,wait
+153241,Stimulus,presented,18
+153248,Stimulus,presented,20
+153766,Stimulus,presented,19
+154983,Stimulus,presented,19
+156199,Stimulus,presented,12
+156799,Keyboard,received,None,wait
+156816,Stimulus,presented,19
+158033,Stimulus,presented,19
+159249,Stimulus,presented,18
+159787,Keyboard,received,32,wait
+159787,Stimulus,presented,18
+159799,Stimulus,presented,20
+160316,Stimulus,presented,19
+161532,Stimulus,presented,19
+162751,Stimulus,presented,8
+163351,Keyboard,received,None,wait
+163366,Stimulus,presented,19
+164584,Stimulus,presented,19
+165799,Stimulus,presented,18
+166211,Keyboard,received,32,wait
+166211,Stimulus,presented,18
+166216,Stimulus,presented,20
+166732,Stimulus,presented,19
+167950,Stimulus,presented,19
+169166,Stimulus,presented,13
+169766,Keyboard,received,None,wait
+169782,Stimulus,presented,19
+171001,Stimulus,presented,19
+172215,Stimulus,presented,8
+172815,Keyboard,received,None,wait
+172832,Stimulus,presented,19
+174050,Stimulus,presented,19
+175266,Stimulus,presented,17
+175866,Keyboard,received,None,wait
+175883,Stimulus,presented,19
+177101,Stimulus,presented,19
+178316,Stimulus,presented,10
+178916,Keyboard,received,None,wait
+178933,Stimulus,presented,19
+180150,Stimulus,presented,19
+181366,Stimulus,presented,18
+181788,Keyboard,received,32,wait
+181788,Stimulus,presented,18
+181799,Stimulus,presented,20
+182316,Stimulus,presented,19
+183534,Stimulus,presented,19
+184749,Stimulus,presented,6
+185349,Keyboard,received,None,wait
+185366,Stimulus,presented,19
+186584,Stimulus,presented,19
+187799,Stimulus,presented,18
+188280,Keyboard,received,32,wait
+188280,Stimulus,presented,18
+188299,Stimulus,presented,20
+188816,Stimulus,presented,19
+190034,Stimulus,presented,19
+191249,Stimulus,presented,12
+191849,Keyboard,received,None,wait
+191866,Stimulus,presented,19
+193084,Stimulus,presented,19
+194299,Stimulus,presented,2
+194899,Keyboard,received,None,wait
+194916,Stimulus,presented,19
+196134,Stimulus,presented,19
+197349,Stimulus,presented,18
+197705,Keyboard,received,32,wait
+197705,Stimulus,presented,18
+197716,Stimulus,presented,20
+198233,Stimulus,presented,19
+199451,Stimulus,presented,19
+200666,Stimulus,presented,6
+201266,Keyboard,received,None,wait
+201283,Stimulus,presented,19
+202501,Stimulus,presented,19
+203716,Stimulus,presented,18
+204241,Keyboard,received,32,wait
+204241,Stimulus,presented,18
+204249,Stimulus,presented,20
+204767,Stimulus,presented,19
+205983,Stimulus,presented,19
+207201,Stimulus,presented,16
+207801,Keyboard,received,None,wait
+207816,Stimulus,presented,19
+209035,Stimulus,presented,19
+210249,Stimulus,presented,11
+210849,Keyboard,received,None,wait
+210866,Stimulus,presented,19
+212085,Stimulus,presented,19
+213300,Stimulus,presented,15
+213900,Keyboard,received,None,wait
+213917,Stimulus,presented,19
+215134,Stimulus,presented,19
+216350,Stimulus,presented,9
+216950,Keyboard,received,None,wait
+216966,Stimulus,presented,19
+218185,Stimulus,presented,19
+219399,Stimulus,presented,12
+219999,Keyboard,received,None,wait
+220017,Stimulus,presented,19
+221235,Stimulus,presented,19
+222450,Stimulus,presented,6
+223050,Keyboard,received,None,wait
+223067,Stimulus,presented,19
+224283,Stimulus,presented,19
+225500,Stimulus,presented,17
+226100,Keyboard,received,None,wait
+226117,Stimulus,presented,19
+227334,Stimulus,presented,19
+228550,Stimulus,presented,13
+229150,Keyboard,received,None,wait
+229166,Stimulus,presented,19
+230383,Stimulus,presented,19
+231599,Stimulus,presented,7
+232199,Keyboard,received,None,wait
+232216,Stimulus,presented,19
+233434,Stimulus,presented,19
+234650,Stimulus,presented,10
+235250,Keyboard,received,None,wait
+235267,Stimulus,presented,19
+236483,Stimulus,presented,19
+237700,Stimulus,presented,1
+238300,Keyboard,received,None,wait
+238317,Stimulus,presented,19
+239534,Stimulus,presented,19
+240750,Stimulus,presented,7
+241350,Keyboard,received,None,wait
+241367,Stimulus,presented,19
+242583,Stimulus,presented,19
+243800,Stimulus,presented,17
+244400,Keyboard,received,None,wait
+244416,Stimulus,presented,19
+245634,Stimulus,presented,19
+246850,Stimulus,presented,18
+247283,Keyboard,received,32,wait
+247283,Stimulus,presented,18
+247300,Stimulus,presented,20
+247816,Stimulus,presented,19
+249034,Stimulus,presented,19
+250250,Stimulus,presented,15
+250850,Keyboard,received,None,wait
+250867,Stimulus,presented,19
+252084,Stimulus,presented,19
+253300,Stimulus,presented,11
+253900,Keyboard,received,None,wait
+253917,Stimulus,presented,19
+255134,Stimulus,presented,19
+256350,Stimulus,presented,18
+256783,Keyboard,received,32,wait
+256783,Stimulus,presented,18
+256800,Stimulus,presented,20
+257317,Stimulus,presented,19
+258534,Stimulus,presented,19
+259750,Stimulus,presented,5
+260350,Keyboard,received,None,wait
+260367,Stimulus,presented,19
+261584,Stimulus,presented,19
+262800,Stimulus,presented,16
+263400,Keyboard,received,None,wait
+263417,Stimulus,presented,19
+264634,Stimulus,presented,19
+265850,Stimulus,presented,9
+266450,Keyboard,received,None,wait
+266467,Stimulus,presented,19
+267684,Stimulus,presented,19
+268900,Stimulus,presented,16
+269500,Keyboard,received,None,wait
+269517,Stimulus,presented,19
+270734,Stimulus,presented,19
+271951,Stimulus,presented,18
+272547,Keyboard,received,32,wait
+272547,Stimulus,presented,18
+272551,Stimulus,presented,20
+273068,Stimulus,presented,19
+274285,Stimulus,presented,19
+275501,Stimulus,presented,4
+276101,Keyboard,received,None,wait
+276117,Stimulus,presented,19
+277334,Stimulus,presented,19
+278535,Experiment,ended
+278550,Stimulus,presented,25
