@@ -173,10 +173,7 @@ def run_experiment(exp_name="Tetris Visual Task", rotation=0, file_prefix="exp")
             exp.clock.wait(FEEDBACK_DURATION_MS)
         # no press -> no border, go straight to the blank screen
 
-        blank.present()
-        exp.clock.wait(BLANK_DURATION_MS)
-
-        # Then show blank screen before logging and advancing
+        # Show blank screen before logging and advancing
         blank.present()
         exp.clock.wait(BLANK_DURATION_MS)
 
